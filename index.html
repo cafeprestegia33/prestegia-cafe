@@ -390,274 +390,525 @@ el.innerText=x[id];
 </script>
 
 </body>
-  
-<!-- جدول مباريات مقهى بريستجيا -->
-<section id="matches" class="matches-section">
-  <h2>⚽ جدول المباريات</h2>
-  <p class="matches-subtitle">
-    مقهى بريستجيا ترحب بزبنائها الأوفياء
-  </p>
+ 
+<section id="prestigia-football" class="pf">
+  <header class="pf-head">
+    <div class="pf-ball">⚽</div>
+    <h2>جدول المباريات</h2>
+    <p>مقهى بريستجيا · حي الزهراء شيشاوة</p>
+    <span class="pf-gold">نرحب بزبنائنا الأوفياء</span>
+  </header>
 
-  <div id="matches-list"></div>
+  <nav class="pf-tabs">
+    <button class="pf-tab active" data-filter="all">جميع المباريات</button>
+    <button class="pf-tab" data-filter="today">مباريات اليوم</button>
+    <button class="pf-tab" data-filter="upcoming">القادمة</button>
+  </nav>
 
-  <details class="add-match">
-    <summary>➕ إضافة مباراة جديدة</summary>
+  <div id="pf-list"></div>
 
-    <form id="match-form">
-      <input id="match-date" type="date" required>
+  <button id="pf-admin-open" class="pf-admin-btn">
+    🔐 لوحة إدارة المباريات
+  </button>
 
-      <input id="match-league" type="text"
-        placeholder="البطولة" required>
+  <div id="pf-admin" hidden>
+    <div class="pf-admin-box">
+      <h3>⚙️ إدارة جدول المباريات</h3>
 
-      <input id="match-team1" type="text"
-        placeholder="الفريق الأول" required>
+      <form id="pf-form">
+        <input type="hidden" id="pf-id">
 
-      <input id="match-team2" type="text"
-        placeholder="الفريق الثاني" required>
+        <label>البطولة</label>
+        <input id="pf-league" placeholder="دوري أبطال أوروبا" required>
 
-      <input id="match-time" type="time" required>
+        <label>الفريق الأول</label>
+        <input id="pf-team1" placeholder="ريال مدريد" required>
 
-      <input id="match-channel" type="text"
-        placeholder="القناة الناقلة (اختياري)">
+        <label>الفريق الثاني</label>
+        <input id="pf-team2" placeholder="برشلونة" required>
 
-      <button type="submit">إضافة المباراة</button>
-    </form>
-  </details>
+        <label>تاريخ المباراة</label>
+        <input id="pf-date" type="date" required>
+
+        <label>التوقيت المغربي</label>
+        <input id="pf-time" type="time" required>
+
+        <label>القناة الناقلة</label>
+        <input id="pf-channel" placeholder="beIN Sports">
+
+        <label>المعلق</label>
+        <input id="pf-commentator" placeholder="اسم المعلق">
+
+        <button class="pf-save" type="submit">
+          💾 حفظ المباراة
+        </button>
+
+        <button class="pf-cancel" type="button" id="pf-cancel" hidden>
+          إلغاء التعديل
+        </button>
+      </form>
+
+      <hr>
+
+      <h3>المباريات المسجلة</h3>
+      <div id="pf-manage-list"></div>
+
+      <button id="pf-logout" class="pf-logout">
+        🔒 إغلاق لوحة الإدارة
+      </button>
+    </div>
+  </div>
 </section>
 
 <style>
-.matches-section {
-  background: #181818;
+.pf {
+  direction: rtl;
+  font-family: Arial, sans-serif;
+  background: #151515;
   color: #fff;
-  padding: 25px 15px;
+  max-width: 900px;
   margin: 25px auto;
-  max-width: 850px;
-  border-radius: 15px;
-  border: 1px solid #c9a227;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid #c9a33b;
+}
+
+.pf-head {
   text-align: center;
+  padding: 15px 5px 25px;
 }
 
-.matches-section h2 {
+.pf-ball {
+  font-size: 45px;
+}
+
+.pf-head h2 {
+  font-size: 29px;
   color: #d4af37;
-  font-size: 27px;
-  margin-bottom: 10px;
+  margin: 10px 0;
 }
 
-.matches-subtitle {
+.pf-head p {
   color: #ddd;
-  margin-bottom: 25px;
 }
 
-.match-card {
-  background: #242424;
-  border: 1px solid #444;
-  border-right: 4px solid #d4af37;
-  padding: 15px;
-  margin-bottom: 15px;
-  border-radius: 10px;
-}
-
-.match-league {
+.pf-gold {
   color: #d4af37;
   font-size: 14px;
-  margin-bottom: 10px;
 }
 
-.match-teams {
+.pf-tabs {
   display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 10px;
-  font-size: 18px;
-  font-weight: bold;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
-.match-vs {
-  color: #d4af37;
-  font-size: 22px;
-}
-
-.match-info {
-  color: #ccc;
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-.match-channel {
-  color: #aaa;
-  margin-top: 5px;
-}
-
-.delete-match {
-  background: #8b2525;
+.pf-tab {
+  flex: 1;
+  background: #252525;
   color: white;
-  border: none;
-  padding: 7px 12px;
-  border-radius: 6px;
-  margin-top: 12px;
-  cursor: pointer;
-}
-
-.add-match {
-  margin-top: 20px;
-  padding: 12px;
-  background: #222;
-  border-radius: 10px;
-}
-
-.add-match summary {
-  color: #d4af37;
-  cursor: pointer;
-  font-weight: bold;
-  padding: 10px;
-}
-
-#match-form {
-  display: grid;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-#match-form input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #555;
+  border: 1px solid #444;
+  padding: 10px 5px;
   border-radius: 8px;
-  background: #111;
-  color: white;
+  cursor: pointer;
 }
 
-#match-form button {
+.pf-tab.active {
   background: #d4af37;
   color: #111;
   font-weight: bold;
-  border: none;
-  border-radius: 8px;
-  padding: 13px;
-  cursor: pointer;
 }
 
-.no-matches {
+.pf-card {
+  background: #222;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 14px;
+  border: 1px solid #444;
+  border-right: 4px solid #d4af37;
+}
+
+.pf-card.today {
+  border: 1px solid #d4af37;
+  box-shadow: 0 0 8px #d4af3733;
+}
+
+.pf-league {
+  color: #d4af37;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.pf-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 5px;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.pf-team {
+  flex: 1;
+}
+
+.pf-vs {
+  color: #d4af37;
+  font-size: 20px;
+}
+
+.pf-time {
+  text-align: center;
+  margin: 14px 0;
+  font-size: 18px;
+  color: #d4af37;
+  font-weight: bold;
+}
+
+.pf-details {
+  text-align: center;
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.pf-today-label {
+  display: inline-block;
+  background: #d4af37;
+  color: #111;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.pf-admin-btn {
+  display: block;
+  margin: 25px auto 5px;
+  background: transparent;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.pf-admin-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: #1e1e1e;
+  border: 1px solid #555;
+  border-radius: 12px;
+}
+
+.pf-admin-box h3 {
+  color: #d4af37;
+}
+
+#pf-form {
+  display: grid;
+  gap: 9px;
+}
+
+#pf-form label {
+  color: #ddd;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+#pf-form input {
+  width: 100%;
+  padding: 12px;
+  background: #111;
+  border: 1px solid #555;
+  color: white;
+  border-radius: 7px;
+}
+
+.pf-save, .pf-cancel, .pf-edit, .pf-delete, .pf-logout {
+  padding: 11px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 7px;
+}
+
+.pf-save {
+  background: #d4af37;
+  color: #111;
+  font-weight: bold;
+}
+
+.pf-cancel {
+  background: #555;
+  color: white;
+}
+
+.pf-edit {
+  background: #315c8a;
+  color: white;
+}
+
+.pf-delete {
+  background: #8b2525;
+  color: white;
+}
+
+.pf-logout {
+  background: #333;
+  color: white;
+  width: 100%;
+}
+
+.pf-manage-item {
+  border-bottom: 1px solid #444;
+  padding: 12px 0;
+}
+
+.pf-manage-item button {
+  margin-left: 5px;
+}
+
+.pf-empty {
+  text-align: center;
   color: #aaa;
   padding: 20px;
 }
 
-@media (max-width: 480px) {
-  .match-teams {
+@media(max-width:480px) {
+  .pf {
+    padding: 12px;
+  }
+
+  .pf-teams {
     font-size: 15px;
   }
 
-  .matches-section h2 {
-    font-size: 23px;
+  .pf-tabs {
+    gap: 5px;
+  }
+
+  .pf-tab {
+    font-size: 12px;
   }
 }
 </style>
 
 <script>
-(function () {
-  const storageKey = "prestigia_matches";
+(function(){
+  const KEY = "prestigia_matches_v2";
 
-  let matches = JSON.parse(
-    localStorage.getItem(storageKey) || "[]"
-  );
+  let matches = JSON.parse(localStorage.getItem(KEY) || "[]");
+  let filter = "all";
+  let admin = false;
 
-  const list = document.getElementById("matches-list");
-  const form = document.getElementById("match-form");
+  const $ = id => document.getElementById(id);
 
-  function saveMatches() {
-    localStorage.setItem(storageKey, JSON.stringify(matches));
+  function save(){
+    localStorage.setItem(KEY, JSON.stringify(matches));
   }
 
-  function renderMatches() {
+  function today(){
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDate(date){
+    if(!date) return "";
+    return new Date(date+"T12:00:00").toLocaleDateString(
+      "ar-MA",
+      {weekday:"long",year:"numeric",month:"long",day:"numeric"}
+    );
+  }
+
+  function escapeHTML(value){
+    return String(value || "").replace(/[&<>"']/g, c => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[c]));
+  }
+
+  function render(){
+    const list = $("pf-list");
     list.innerHTML = "";
 
-    if (matches.length === 0) {
-      list.innerHTML =
-        '<p class="no-matches">لا توجد مباريات مبرمجة حاليا.</p>';
+    const filtered = matches
+      .filter(m => {
+        if(filter === "today") return m.date === today();
+        if(filter === "upcoming") return m.date >= today();
+        return true;
+      })
+      .sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+
+    if(filtered.length === 0){
+      list.innerHTML = '<div class="pf-empty">لا توجد مباريات في هذا القسم حالياً ⚽</div>';
       return;
     }
 
-    matches.sort((a, b) =>
-      (a.date + a.time).localeCompare(b.date + b.time)
-    );
+    filtered.forEach(m => {
+      const isToday = m.date === today();
 
-    matches.forEach((match, index) => {
-      const card = document.createElement("div");
-      card.className = "match-card";
+      const card = document.createElement("article");
+      card.className = "pf-card" + (isToday ? " today" : "");
 
-      const league = document.createElement("div");
-      league.className = "match-league";
-      league.textContent = "🏆 " + match.league;
-
-      const teams = document.createElement("div");
-      teams.className = "match-teams";
-
-      const team1 = document.createElement("span");
-      team1.textContent = match.team1;
-
-      const vs = document.createElement("span");
-      vs.className = "match-vs";
-      vs.textContent = "VS";
-
-      const team2 = document.createElement("span");
-      team2.textContent = match.team2;
-
-      teams.append(team1, vs, team2);
-
-      const info = document.createElement("div");
-      info.className = "match-info";
-      info.textContent =
-        "📅 " + match.date + " | 🕒 " + match.time;
-
-      card.append(league, teams, info);
-
-      if (match.channel) {
-        const channel = document.createElement("div");
-        channel.className = "match-channel";
-        channel.textContent = "📺 " + match.channel;
-        card.appendChild(channel);
-      }
-
-      const del = document.createElement("button");
-      del.className = "delete-match";
-      del.textContent = "حذف المباراة";
-
-      del.addEventListener("click", function () {
-        if (confirm("واش متأكد من حذف هاد المباراة؟")) {
-          matches.splice(index, 1);
-          saveMatches();
-          renderMatches();
-        }
-      });
-
-      card.appendChild(del);
+      card.innerHTML = `
+        ${isToday ? '<span class="pf-today-label">🔥 مباراة اليوم</span>' : ''}
+        <div class="pf-league">🏆 ${escapeHTML(m.league)}</div>
+        <div class="pf-teams">
+          <div class="pf-team">${escapeHTML(m.team1)}</div>
+          <div class="pf-vs">VS</div>
+          <div class="pf-team">${escapeHTML(m.team2)}</div>
+        </div>
+        <div class="pf-time">
+          📅 ${formatDate(m.date)}<br>
+          🕒 ${escapeHTML(m.time)} (المغرب)
+        </div>
+        <div class="pf-details">
+          ${m.channel ? "📺 "+escapeHTML(m.channel)+"<br>" : ""}
+          ${m.commentator ? "🎙️ "+escapeHTML(m.commentator) : ""}
+        </div>
+      `;
       list.appendChild(card);
     });
   }
 
-  form.addEventListener("submit", function (e) {
+  function renderManage(){
+    const box = $("pf-manage-list");
+    box.innerHTML = "";
+
+    matches.forEach(m => {
+      const item = document.createElement("div");
+      item.className = "pf-manage-item";
+
+      item.innerHTML = `
+        <strong>${escapeHTML(m.team1)} × ${escapeHTML(m.team2)}</strong>
+        <div style="color:#aaa;margin:7px 0">
+          ${formatDate(m.date)} — ${escapeHTML(m.time)}
+        </div>
+        <button class="pf-edit">✏️ تعديل</button>
+        <button class="pf-delete">🗑️ حذف</button>
+      `;
+
+      item.querySelector(".pf-edit").onclick = () => editMatch(m.id);
+
+      item.querySelector(".pf-delete").onclick = () => {
+        if(confirm("هل تريد حذف هذه المباراة؟")){
+          matches = matches.filter(x => x.id !== m.id);
+          save();
+          render();
+          renderManage();
+        }
+      };
+
+      box.appendChild(item);
+    });
+  }
+
+  function editMatch(id){
+    const m = matches.find(x => x.id === id);
+    if(!m) return;
+
+    $("pf-id").value = m.id;
+    $("pf-league").value = m.league;
+    $("pf-team1").value = m.team1;
+    $("pf-team2").value = m.team2;
+    $("pf-date").value = m.date;
+    $("pf-time").value = m.time;
+    $("pf-channel").value = m.channel || "";
+    $("pf-commentator").value = m.commentator || "";
+
+    $("pf-cancel").hidden = false;
+    $("pf-form").scrollIntoView({behavior:"smooth"});
+  }
+
+  function resetForm(){
+    $("pf-form").reset();
+    $("pf-id").value = "";
+    $("pf-cancel").hidden = true;
+  }
+
+  $("pf-form").addEventListener("submit", function(e){
     e.preventDefault();
 
-    const match = {
-      date: document.getElementById("match-date").value,
-      league: document.getElementById("match-league").value.trim(),
-      team1: document.getElementById("match-team1").value.trim(),
-      team2: document.getElementById("match-team2").value.trim(),
-      time: document.getElementById("match-time").value,
-      channel: document.getElementById("match-channel").value.trim()
+    const id = $("pf-id").value;
+
+    const m = {
+      id: id || String(Date.now()),
+      league: $("pf-league").value.trim(),
+      team1: $("pf-team1").value.trim(),
+      team2: $("pf-team2").value.trim(),
+      date: $("pf-date").value,
+      time: $("pf-time").value,
+      channel: $("pf-channel").value.trim(),
+      commentator: $("pf-commentator").value.trim()
     };
 
-    matches.push(match);
-    saveMatches();
-    renderMatches();
+    if(id){
+      matches = matches.map(x => x.id === id ? m : x);
+    } else {
+      matches.push(m);
+    }
 
-    form.reset();
+    save();
+    render();
+    renderManage();
+    resetForm();
 
-    alert("تمت إضافة المباراة بنجاح ⚽");
+    alert("تم حفظ المباراة بنجاح ⚽");
   });
 
-  renderMatches();
+  $("pf-cancel").onclick = resetForm;
+
+  $("pf-admin-open").onclick = () => {
+    if(!admin){
+      const pin = prompt("أدخل رمز إدارة المباريات:");
+
+      // رمز تجريبي، يجب تغييره
+      if(pin !== "2580"){
+        alert("الرمز غير صحيح");
+        return;
+      }
+
+      admin = true;
+      $("pf-admin").hidden = false;
+      renderManage();
+      $("pf-admin").scrollIntoView({behavior:"smooth"});
+    } else {
+      $("pf-admin").hidden = ! $("pf-admin").hidden;
+    }
+  };
+
+  $("pf-logout").onclick = () => {
+    admin = false;
+    $("pf-admin").hidden = true;
+    resetForm();
+  };
+
+  document.querySelectorAll(".pf-tab").forEach(btn => {
+    btn.onclick = () => {
+      filter = btn.dataset.filter;
+
+      document.querySelectorAll(".pf-tab").forEach(b =>
+        b.classList.remove("active")
+      );
+
+      btn.classList.add("active");
+      render();
+    };
+  });
+
+  render();
 })();
 </script>
+ 
+
 
 </html>
