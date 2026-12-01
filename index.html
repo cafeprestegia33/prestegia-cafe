@@ -390,4 +390,274 @@ el.innerText=x[id];
 </script>
 
 </body>
+  
+<!-- جدول مباريات مقهى بريستجيا -->
+<section id="matches" class="matches-section">
+  <h2>⚽ جدول المباريات</h2>
+  <p class="matches-subtitle">
+    مقهى بريستجيا ترحب بزبنائها الأوفياء
+  </p>
+
+  <div id="matches-list"></div>
+
+  <details class="add-match">
+    <summary>➕ إضافة مباراة جديدة</summary>
+
+    <form id="match-form">
+      <input id="match-date" type="date" required>
+
+      <input id="match-league" type="text"
+        placeholder="البطولة" required>
+
+      <input id="match-team1" type="text"
+        placeholder="الفريق الأول" required>
+
+      <input id="match-team2" type="text"
+        placeholder="الفريق الثاني" required>
+
+      <input id="match-time" type="time" required>
+
+      <input id="match-channel" type="text"
+        placeholder="القناة الناقلة (اختياري)">
+
+      <button type="submit">إضافة المباراة</button>
+    </form>
+  </details>
+</section>
+
+<style>
+.matches-section {
+  background: #181818;
+  color: #fff;
+  padding: 25px 15px;
+  margin: 25px auto;
+  max-width: 850px;
+  border-radius: 15px;
+  border: 1px solid #c9a227;
+  text-align: center;
+}
+
+.matches-section h2 {
+  color: #d4af37;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.matches-subtitle {
+  color: #ddd;
+  margin-bottom: 25px;
+}
+
+.match-card {
+  background: #242424;
+  border: 1px solid #444;
+  border-right: 4px solid #d4af37;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.match-league {
+  color: #d4af37;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.match-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.match-vs {
+  color: #d4af37;
+  font-size: 22px;
+}
+
+.match-info {
+  color: #ccc;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.match-channel {
+  color: #aaa;
+  margin-top: 5px;
+}
+
+.delete-match {
+  background: #8b2525;
+  color: white;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 6px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.add-match {
+  margin-top: 20px;
+  padding: 12px;
+  background: #222;
+  border-radius: 10px;
+}
+
+.add-match summary {
+  color: #d4af37;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 10px;
+}
+
+#match-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+#match-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #111;
+  color: white;
+}
+
+#match-form button {
+  background: #d4af37;
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 13px;
+  cursor: pointer;
+}
+
+.no-matches {
+  color: #aaa;
+  padding: 20px;
+}
+
+@media (max-width: 480px) {
+  .match-teams {
+    font-size: 15px;
+  }
+
+  .matches-section h2 {
+    font-size: 23px;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const storageKey = "prestigia_matches";
+
+  let matches = JSON.parse(
+    localStorage.getItem(storageKey) || "[]"
+  );
+
+  const list = document.getElementById("matches-list");
+  const form = document.getElementById("match-form");
+
+  function saveMatches() {
+    localStorage.setItem(storageKey, JSON.stringify(matches));
+  }
+
+  function renderMatches() {
+    list.innerHTML = "";
+
+    if (matches.length === 0) {
+      list.innerHTML =
+        '<p class="no-matches">لا توجد مباريات مبرمجة حاليا.</p>';
+      return;
+    }
+
+    matches.sort((a, b) =>
+      (a.date + a.time).localeCompare(b.date + b.time)
+    );
+
+    matches.forEach((match, index) => {
+      const card = document.createElement("div");
+      card.className = "match-card";
+
+      const league = document.createElement("div");
+      league.className = "match-league";
+      league.textContent = "🏆 " + match.league;
+
+      const teams = document.createElement("div");
+      teams.className = "match-teams";
+
+      const team1 = document.createElement("span");
+      team1.textContent = match.team1;
+
+      const vs = document.createElement("span");
+      vs.className = "match-vs";
+      vs.textContent = "VS";
+
+      const team2 = document.createElement("span");
+      team2.textContent = match.team2;
+
+      teams.append(team1, vs, team2);
+
+      const info = document.createElement("div");
+      info.className = "match-info";
+      info.textContent =
+        "📅 " + match.date + " | 🕒 " + match.time;
+
+      card.append(league, teams, info);
+
+      if (match.channel) {
+        const channel = document.createElement("div");
+        channel.className = "match-channel";
+        channel.textContent = "📺 " + match.channel;
+        card.appendChild(channel);
+      }
+
+      const del = document.createElement("button");
+      del.className = "delete-match";
+      del.textContent = "حذف المباراة";
+
+      del.addEventListener("click", function () {
+        if (confirm("واش متأكد من حذف هاد المباراة؟")) {
+          matches.splice(index, 1);
+          saveMatches();
+          renderMatches();
+        }
+      });
+
+      card.appendChild(del);
+      list.appendChild(card);
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const match = {
+      date: document.getElementById("match-date").value,
+      league: document.getElementById("match-league").value.trim(),
+      team1: document.getElementById("match-team1").value.trim(),
+      team2: document.getElementById("match-team2").value.trim(),
+      time: document.getElementById("match-time").value,
+      channel: document.getElementById("match-channel").value.trim()
+    };
+
+    matches.push(match);
+    saveMatches();
+    renderMatches();
+
+    form.reset();
+
+    alert("تمت إضافة المباراة بنجاح ⚽");
+  });
+
+  renderMatches();
+})();
+</script>
+
 </html>
