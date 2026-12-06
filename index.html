@@ -1,156 +1,74 @@
-
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Café Prestigia — مقهى بريستجيا بحي الزهراء، شيشاوة">
 <title>مقهى بريستجيا | Café Prestigia</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#181818;
-color:white;
-}
-
-header{
-background:#111;
-padding:15px;
-text-align:center;
-}
-
-header h1{
-color:#e6b83f;
-font-size:30px;
-}
-
-nav button{
-background:#e6b83f;
-border:0;
-padding:10px 15px;
-margin:4px;
-border-radius:8px;
-cursor:pointer;
-}
-
-.hero{
-min-height:550px;
-padding:50px 20px;
-text-align:center;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55)),
-url("facade[1].png") center/cover no-repeat;
-}
-
-.hero h2{
-font-size:35px;
-color:#f5ca54;
-}
-
-section{
-padding:30px 15px;
-text-align:center;
-}
-
-h2{color:#e6b83f}
-
-.gallery{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:15px;
-}
-
-.gallery img{
-width:300px;
-max-width:100%;
-height:250px;
-object-fit:cover;
-border-radius:12px;
-}
-
-.card{
-background:#292929;
-padding:20px;
-border-radius:12px;
-margin:10px auto;
-max-width:600px;
-}
-
-.whatsapp{
-display:inline-block;
-background:#25D366;
-color:white;
-padding:15px 25px;
-border-radius:30px;
-text-decoration:none;
-font-weight:bold;
-font-size:18px;
-margin:10px;
-}
-
-.map-button{
-display:inline-block;
-background:#D4AF37;
-color:white;
-padding:14px 24px;
-border-radius:12px;
-text-decoration:none;
-font-weight:bold;
-margin:10px;
-}
-
-footer{
-background:#111;
-padding:20px;
-text-align:center;
-color:#ccc;
-}
-
-.review-input{
-width:100%;
-padding:13px;
-margin:8px 0;
-border-radius:8px;
-border:1px solid #777;
-font-size:16px;
-}
-
-.review-button{
-background:#D4AF37;
-padding:13px 22px;
-border:0;
-border-radius:10px;
-font-weight:bold;
-font-size:16px;
-cursor:pointer;
-}
-
-.star{
-font-size:34px;
-color:#D4AF37;
-cursor:pointer;
-opacity:.35;
-}
-
+body{margin:0;background:#f7f3e9;color:#29251e;font-family:Arial,sans-serif;line-height:1.8}
+header{background:#211b18;color:#fff;text-align:center;padding:18px}
+header h1{color:#d4af37;margin:0 0 12px}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+button,a{font-family:inherit}
+nav button{background:#d4af37;border:0;border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:bold}
+.hero{background:linear-gradient(#0008,#0008),linear-gradient(135deg,#49392a,#171311);color:#fff;text-align:center;padding:65px 18px}
+.hero h2{color:#e4c45c;font-size:30px}
+section{max-width:950px;margin:24px auto;padding:22px;background:#fff;border-radius:14px;box-shadow:0 3px 14px #0000000c}
+section h2{color:#8b6b1f}
+.card{background:#fbf8ef;padding:16px;border-radius:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.gallery img{width:100%;height:190px;object-fit:cover;border-radius:10px}
+.whatsapp,.map-button{display:inline-block;text-decoration:none;padding:11px 17px;border-radius:9px;margin:7px 4px;font-weight:bold}
+.whatsapp{background:#168b49;color:white}
+.map-button{background:#d4af37;color:#211b18}
+.review-input{display:block;width:100%;padding:12px;margin:12px 0;border:1px solid #d6cba9;border-radius:8px;font:inherit;background:white}
+.review-button{background:#D4AF37;padding:13px 22px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.star{font-size:34px;color:#D4AF37;cursor:pointer;opacity:.35}
 .star.active{opacity:1}
-
+footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:25px}
+.pf{direction:rtl;font-family:Arial,sans-serif;background:#151515;color:#fff;max-width:900px;margin:25px auto;padding:18px;border-radius:18px;border:1px solid #c9a33b}
+.pf-head{text-align:center;padding:15px 5px 25px}
+.pf-ball{font-size:45px}
+.pf-head h2{font-size:29px;color:#d4af37;margin:10px 0}
+.pf-head p{color:#ddd}
+.pf-gold{color:#d4af37;font-size:14px}
+.pf-tabs{display:flex;gap:8px;margin-bottom:20px}
+.pf-tab{flex:1;background:#252525;color:white;border:1px solid #444;padding:10px 5px;border-radius:8px;cursor:pointer}
+.pf-tab.active{background:#d4af37;color:#111;font-weight:bold}
+.pf-card{background:#222;border-radius:12px;padding:15px;margin-bottom:14px;border:1px solid #444;border-right:4px solid #d4af37}
+.pf-card.today{border:1px solid #d4af37;box-shadow:0 0 8px #d4af3733}
+.pf-league{color:#d4af37;font-size:14px;margin-bottom:12px}
+.pf-teams{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:5px;font-weight:bold;font-size:17px}
+.pf-team{flex:1;overflow-wrap:anywhere}
+.pf-vs{color:#d4af37;font-size:20px}
+.pf-time{text-align:center;margin:14px 0;font-size:18px;color:#d4af37;font-weight:bold}
+.pf-details{text-align:center;color:#ccc;font-size:13px;line-height:1.9}
+.pf-today-label{display:inline-block;background:#d4af37;color:#111;padding:4px 9px;border-radius:5px;font-size:12px;margin-bottom:10px}
+.pf-admin-btn{display:block;margin:25px auto 5px;background:transparent;color:#d4af37;border:1px solid #d4af37;padding:12px;border-radius:8px;cursor:pointer;width:100%}
+.pf-admin-box{margin-top:20px;padding:15px;background:#1e1e1e;border:1px solid #555;border-radius:12px}
+.pf-admin-box h3{color:#d4af37}
+#pf-form{display:grid;gap:9px}
+#pf-form label{color:#ddd;font-size:14px;margin-top:5px}
+#pf-form input{width:100%;padding:12px;background:#111;border:1px solid #555;color:white;border-radius:7px}
+.pf-save,.pf-cancel,.pf-edit,.pf-delete,.pf-logout{padding:11px;border:0;border-radius:7px;cursor:pointer;margin-top:7px}
+.pf-save{background:#d4af37;color:#111;font-weight:bold}
+.pf-cancel{background:#555;color:white}
+.pf-edit{background:#315c8a;color:white}
+.pf-delete{background:#8b2525;color:white}
+.pf-logout{background:#333;color:white;width:100%}
+.pf-manage-item{border-bottom:1px solid #444;padding:12px 0}
+.pf-manage-item button{margin-left:5px}
+.pf-empty{text-align:center;color:#aaa;padding:20px}
+.pf-status{text-align:center;color:#d4af37;font-size:13px;margin:10px 0}
+[hidden]{display:none!important}
+@media(max-width:480px){section{margin:14px 10px;padding:16px}.pf{padding:12px}.pf-teams{font-size:15px}.pf-tabs{gap:5px}.pf-tab{font-size:12px}}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>☕ Café Prestigia | مقهى بريستجيا</h1>
-
 <nav>
 <button onclick="setLang('ar')">العربية</button>
 <button onclick="setLang('fr')">Français</button>
@@ -160,9 +78,7 @@ opacity:.35;
 
 <div class="hero">
 <h2 id="welcome">مرحبا بكم في مقهى بريستجيا</h2>
-<p id="description">
-مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات
-</p>
+<p id="description">مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات</p>
 </div>
 
 <section>
@@ -173,12 +89,7 @@ opacity:.35;
 
 <section>
 <h2 id="aboutTitle">عن مقهى بريستجيا</h2>
-<div class="card">
-<p id="aboutText">
-مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة.
-نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.
-</p>
-</div>
+<div class="card"><p id="aboutText">مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.</p></div>
 </section>
 
 <section>
@@ -198,35 +109,17 @@ opacity:.35;
 
 <section>
 <h2 id="contactTitle">تواصل معنا</h2>
-<p id="contactText">
-يسعدنا استقبال رسائلكم واستفساراتكم
-</p>
-
-<a class="whatsapp"
-href="https://wa.me/212679862203"
-target="_blank">
-WhatsApp 📱 0679862203
-</a>
-
+<p id="contactText">يسعدنا استقبال رسائلكم واستفساراتكم</p>
+<a class="whatsapp" href="https://wa.me/212679862203" target="_blank" rel="noopener">WhatsApp 📱 0679862203</a>
 <br>
-
-<a class="map-button"
-href="https://maps.app.goo.gl/WfCuPKxeUF6DAFU17"
-target="_blank">
-📍 <span id="mapButtonText">موقعنا على الخريطة</span>
-</a>
+<a class="map-button" href="https://maps.app.goo.gl/WfCuPKxeUF6DAFU17" target="_blank" rel="noopener">📍 <span id="mapButtonText">موقعنا على الخريطة</span></a>
 </section>
 
 <section id="reviews">
 <h2 id="reviewsTitle">⭐ آراء زبنائنا</h2>
-<p id="reviewsDescription">
-رأيكم يهمنا، ساعدونا على تحسين خدماتنا
-</p>
-
+<p id="reviewsDescription">رأيكم يهمنا، ساعدونا على تحسين خدماتنا</p>
 <div class="card">
-
 <p id="ratingLabel">التقييم ديالكم:</p>
-
 <div id="stars">
 <span class="star" onclick="chooseRating(1)">★</span>
 <span class="star" onclick="chooseRating(2)">★</span>
@@ -234,24 +127,47 @@ target="_blank">
 <span class="star" onclick="chooseRating(4)">★</span>
 <span class="star" onclick="chooseRating(5)">★</span>
 </div>
+<input class="review-input" id="reviewName" type="text" placeholder="الاسم (اختياري)">
+<textarea class="review-input" id="reviewText" placeholder="اكتب رأيك في مقهى بريستجيا..." style="height:110px"></textarea>
+<button class="review-button" id="sendReviewButton" onclick="sendReview()">إرسال التقييم ⭐</button>
+</div>
+</section>
 
-<input class="review-input"
-id="reviewName"
-type="text"
-placeholder="الاسم (اختياري)">
-
-<textarea class="review-input"
-id="reviewText"
-placeholder="اكتب رأيك في مقهى بريستجيا..."
-style="height:110px">
-</textarea>
-
-<button class="review-button"
-id="sendReviewButton"
-onclick="sendReview()">
-إرسال التقييم ⭐
-</button>
-
+<section id="prestigia-football" class="pf">
+<header class="pf-head">
+<div class="pf-ball">⚽</div>
+<h2>جدول المباريات</h2>
+<p>مقهى بريستجيا · حي الزهراء شيشاوة</p>
+<span class="pf-gold">نرحب بزبنائنا الأوفياء</span>
+</header>
+<nav class="pf-tabs">
+<button class="pf-tab active" data-filter="all">جميع المباريات</button>
+<button class="pf-tab" data-filter="today">مباريات اليوم</button>
+<button class="pf-tab" data-filter="upcoming">القادمة</button>
+</nav>
+<div id="pf-status" class="pf-status">جاري تحميل المباريات...</div>
+<div id="pf-list"></div>
+<button id="pf-admin-open" class="pf-admin-btn">🔐 لوحة إدارة المباريات</button>
+<div id="pf-admin" hidden>
+<div class="pf-admin-box">
+<h3>⚙️ إدارة جدول المباريات</h3>
+<form id="pf-form">
+<input type="hidden" id="pf-id">
+<label for="pf-league">البطولة</label><input id="pf-league" placeholder="دوري أبطال أوروبا" required>
+<label for="pf-team1">الفريق الأول</label><input id="pf-team1" placeholder="ريال مدريد" required>
+<label for="pf-team2">الفريق الثاني</label><input id="pf-team2" placeholder="برشلونة" required>
+<label for="pf-date">تاريخ المباراة</label><input id="pf-date" type="date" required>
+<label for="pf-time">التوقيت المغربي</label><input id="pf-time" type="time" required>
+<label for="pf-channel">القناة الناقلة</label><input id="pf-channel" placeholder="beIN Sports">
+<label for="pf-commentator">المعلق</label><input id="pf-commentator" placeholder="اسم المعلق">
+<button class="pf-save" type="submit">💾 حفظ المباراة</button>
+<button class="pf-cancel" type="button" id="pf-cancel" hidden>إلغاء التعديل</button>
+</form>
+<hr>
+<h3>المباريات المسجلة</h3>
+<div id="pf-manage-list"></div>
+<button id="pf-logout" class="pf-logout">🔒 إغلاق لوحة الإدارة</button>
+</div>
 </div>
 </section>
 
@@ -261,654 +177,141 @@ onclick="sendReview()">
 </footer>
 
 <script>
-
 let selectedRating=5;
-
 function chooseRating(n){
-selectedRating=n;
-
-document.querySelectorAll(".star").forEach((star,i)=>{
-star.classList.toggle("active",i<n);
-});
+ selectedRating=n;
+ document.querySelectorAll(".star").forEach((star,i)=>star.classList.toggle("active",i<n));
 }
-
 chooseRating(5);
-
 function sendReview(){
-
-const name=document.getElementById("reviewName").value.trim();
-const review=document.getElementById("reviewText").value.trim();
-
-if(!review){
-alert("المرجو كتابة تعليقكم أولاً");
-return;
+ const name=document.getElementById("reviewName").value.trim();
+ const review=document.getElementById("reviewText").value.trim();
+ if(!review){alert("المرجو كتابة تعليقكم أولاً");return;}
+ const message="تقييم جديد لمقهى بريستجيا ☕\n"+"الاسم: "+(name||"زبون")+"\n"+"التقييم: "+selectedRating+"/5 ⭐\n"+"التعليق: "+review;
+ window.open("https://wa.me/212679862203?text="+encodeURIComponent(message),"_blank");
 }
-
-const message=
-"تقييم جديد لمقهى بريستجيا ☕\n"+
-"الاسم: "+(name || "زبون")+"\n"+
-"التقييم: "+selectedRating+"/5 ⭐\n"+
-"التعليق: "+review;
-
-const url="https://wa.me/212679862203?text="+
-encodeURIComponent(message);
-
-window.open(url,"_blank");
-
-}
-
 function setLang(lang){
-
-const t={
-
-ar:{
-welcome:"مرحبا بكم في مقهى بريستجيا",
-description:"مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات",
-aboutTitle:"عن مقهى بريستجيا",
-aboutText:"مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.",
-galleryTitle:"صور المقهى",
-locationTitle:"موقعنا",
-locationText:"حي الزهراء – شيشاوة – المغرب 🇲🇦",
-contactTitle:"تواصل معنا",
-contactText:"يسعدنا استقبال رسائلكم واستفساراتكم",
-mapButtonText:"موقعنا على الخريطة",
-reviewsTitle:"⭐ آراء زبنائنا",
-reviewsDescription:"رأيكم يهمنا، ساعدونا على تحسين خدماتنا",
-ratingLabel:"التقييم ديالكم:",
-reviewName:"الاسم (اختياري)",
-reviewText:"اكتب رأيك في مقهى بريستجيا...",
-sendReviewButton:"إرسال التقييم ⭐",
-footerText:"مرحبا بكم دائماً ❤️☕",
-dir:"rtl"
-},
-
-fr:{
-welcome:"Bienvenue au Café Prestigia",
-description:"Votre endroit préféré pour le café, la détente et les grands matchs",
-aboutTitle:"À propos de nous",
-aboutText:"Café Prestigia vous accueille dans une ambiance agréable au quartier Al Zahra à Chichaoua. Venez profiter de nos cafés, boissons et matchs.",
-galleryTitle:"Photos du café",
-locationTitle:"Notre adresse",
-locationText:"Quartier Al Zahra – Chichaoua – Maroc 🇲🇦",
-contactTitle:"Contactez-nous",
-contactText:"Nous serons heureux de recevoir vos messages et demandes.",
-mapButtonText:"Notre emplacement sur la carte",
-reviewsTitle:"⭐ Avis de nos clients",
-reviewsDescription:"Votre avis nous aide à améliorer nos services",
-ratingLabel:"Votre note :",
-reviewName:"Nom (facultatif)",
-reviewText:"Écrivez votre avis sur Café Prestigia...",
-sendReviewButton:"Envoyer l'avis ⭐",
-footerText:"Bienvenue à tout moment ❤️☕",
-dir:"ltr"
-},
-
-en:{
-welcome:"Welcome to Café Prestigia",
-description:"Your favorite place for coffee, relaxation and watching big matches",
-aboutTitle:"About Us",
-aboutText:"Café Prestigia welcomes you to a relaxing atmosphere in Al Zahra, Chichaoua. Enjoy coffee, drinks and live football matches.",
-galleryTitle:"Café Photos",
-locationTitle:"Our Location",
-locationText:"Al Zahra – Chichaoua – Morocco 🇲🇦",
-contactTitle:"Contact Us",
-contactText:"We are happy to receive your messages and inquiries.",
-mapButtonText:"Find us on the map",
-reviewsTitle:"⭐ Customer Reviews",
-reviewsDescription:"Your opinion helps us improve our service",
-ratingLabel:"Your rating:",
-reviewName:"Name (optional)",
-reviewText:"Write your review of Café Prestigia...",
-sendReviewButton:"Send review ⭐",
-footerText:"You're always welcome ❤️☕",
-dir:"ltr"
+ const t={
+ ar:{welcome:"مرحبا بكم في مقهى بريستجيا",description:"مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات",aboutTitle:"عن مقهى بريستجيا",aboutText:"مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.",galleryTitle:"صور المقهى",locationTitle:"موقعنا",locationText:"حي الزهراء – شيشاوة – المغرب 🇲🇦",contactTitle:"تواصل معنا",contactText:"يسعدنا استقبال رسائلكم واستفساراتكم",mapButtonText:"موقعنا على الخريطة",reviewsTitle:"⭐ آراء زبنائنا",reviewsDescription:"رأيكم يهمنا، ساعدونا على تحسين خدماتنا",ratingLabel:"التقييم ديالكم:",reviewName:"الاسم (اختياري)",reviewText:"اكتب رأيك في مقهى بريستجيا...",sendReviewButton:"إرسال التقييم ⭐",footerText:"مرحبا بكم دائماً ❤️☕",dir:"rtl"},
+ fr:{welcome:"Bienvenue au Café Prestigia",description:"Votre endroit préféré pour le café, la détente et les grands matchs",aboutTitle:"À propos de nous",aboutText:"Café Prestigia vous accueille dans une ambiance agréable au quartier Al Zahra à Chichaoua. Venez profiter de nos cafés, boissons et matchs.",galleryTitle:"Photos du café",locationTitle:"Notre adresse",locationText:"Quartier Al Zahra – Chichaoua – Maroc 🇲🇦",contactTitle:"Contactez-nous",contactText:"Nous serons heureux de recevoir vos messages et demandes.",mapButtonText:"Notre emplacement sur la carte",reviewsTitle:"⭐ Avis de nos clients",reviewsDescription:"Votre avis nous aide à améliorer nos services",ratingLabel:"Votre note :",reviewName:"Nom (facultatif)",reviewText:"Écrivez votre avis sur Café Prestigia...",sendReviewButton:"Envoyer l'avis ⭐",footerText:"Bienvenue à tout moment ❤️☕",dir:"ltr"},
+ en:{welcome:"Welcome to Café Prestigia",description:"Your favorite place for coffee, relaxation and watching big matches",aboutTitle:"About Us",aboutText:"Café Prestigia welcomes you to a relaxing atmosphere in Al Zahra, Chichaoua. Enjoy coffee, drinks and live football matches.",galleryTitle:"Café Photos",locationTitle:"Our Location",locationText:"Al Zahra – Chichaoua – Morocco 🇲🇦",contactTitle:"Contact Us",contactText:"We are happy to receive your messages and inquiries.",mapButtonText:"Find us on the map",reviewsTitle:"⭐ Customer Reviews",reviewsDescription:"Your opinion helps us improve our service",ratingLabel:"Your rating:",reviewName:"Name (optional)",reviewText:"Write your review of Café Prestigia...",sendReviewButton:"Send review ⭐",footerText:"You're always welcome ❤️☕",dir:"ltr"}
+ };
+ const x=t[lang];document.documentElement.lang=lang;document.documentElement.dir=x.dir;
+ for(let id in x){if(id==="dir")continue;const el=document.getElementById(id);if(el){if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=x[id];else el.innerText=x[id];}}
 }
-
-};
-
-const x=t[lang];
-
-document.documentElement.lang=lang;
-document.documentElement.dir=x.dir;
-
-for(let id in x){
-if(id==="dir")continue;
-
-const el=document.getElementById(id);
-
-if(el){
-if(el.tagName==="INPUT" || el.tagName==="TEXTAREA"){
-el.placeholder=x[id];
-}else{
-el.innerText=x[id];
-}
-}
-}
-
-}
-
 </script>
 
-</body>
- 
-<section id="prestigia-football" class="pf">
-  <header class="pf-head">
-    <div class="pf-ball">⚽</div>
-    <h2>جدول المباريات</h2>
-    <p>مقهى بريستجيا · حي الزهراء شيشاوة</p>
-    <span class="pf-gold">نرحب بزبنائنا الأوفياء</span>
-  </header>
-
-  <nav class="pf-tabs">
-    <button class="pf-tab active" data-filter="all">جميع المباريات</button>
-    <button class="pf-tab" data-filter="today">مباريات اليوم</button>
-    <button class="pf-tab" data-filter="upcoming">القادمة</button>
-  </nav>
-
-  <div id="pf-list"></div>
-
-  <button id="pf-admin-open" class="pf-admin-btn">
-    🔐 لوحة إدارة المباريات
-  </button>
-
-  <div id="pf-admin" hidden>
-    <div class="pf-admin-box">
-      <h3>⚙️ إدارة جدول المباريات</h3>
-
-      <form id="pf-form">
-        <input type="hidden" id="pf-id">
-
-        <label>البطولة</label>
-        <input id="pf-league" placeholder="دوري أبطال أوروبا" required>
-
-        <label>الفريق الأول</label>
-        <input id="pf-team1" placeholder="ريال مدريد" required>
-
-        <label>الفريق الثاني</label>
-        <input id="pf-team2" placeholder="برشلونة" required>
-
-        <label>تاريخ المباراة</label>
-        <input id="pf-date" type="date" required>
-
-        <label>التوقيت المغربي</label>
-        <input id="pf-time" type="time" required>
-
-        <label>القناة الناقلة</label>
-        <input id="pf-channel" placeholder="beIN Sports">
-
-        <label>المعلق</label>
-        <input id="pf-commentator" placeholder="اسم المعلق">
-
-        <button class="pf-save" type="submit">
-          💾 حفظ المباراة
-        </button>
-
-        <button class="pf-cancel" type="button" id="pf-cancel" hidden>
-          إلغاء التعديل
-        </button>
-      </form>
-
-      <hr>
-
-      <h3>المباريات المسجلة</h3>
-      <div id="pf-manage-list"></div>
-
-      <button id="pf-logout" class="pf-logout">
-        🔒 إغلاق لوحة الإدارة
-      </button>
-    </div>
-  </div>
-</section>
-
-<style>
-.pf {
-  direction: rtl;
-  font-family: Arial, sans-serif;
-  background: #151515;
-  color: #fff;
-  max-width: 900px;
-  margin: 25px auto;
-  padding: 18px;
-  border-radius: 18px;
-  border: 1px solid #c9a33b;
-}
-
-.pf-head {
-  text-align: center;
-  padding: 15px 5px 25px;
-}
-
-.pf-ball {
-  font-size: 45px;
-}
-
-.pf-head h2 {
-  font-size: 29px;
-  color: #d4af37;
-  margin: 10px 0;
-}
-
-.pf-head p {
-  color: #ddd;
-}
-
-.pf-gold {
-  color: #d4af37;
-  font-size: 14px;
-}
-
-.pf-tabs {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.pf-tab {
-  flex: 1;
-  background: #252525;
-  color: white;
-  border: 1px solid #444;
-  padding: 10px 5px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.pf-tab.active {
-  background: #d4af37;
-  color: #111;
-  font-weight: bold;
-}
-
-.pf-card {
-  background: #222;
-  border-radius: 12px;
-  padding: 15px;
-  margin-bottom: 14px;
-  border: 1px solid #444;
-  border-right: 4px solid #d4af37;
-}
-
-.pf-card.today {
-  border: 1px solid #d4af37;
-  box-shadow: 0 0 8px #d4af3733;
-}
-
-.pf-league {
-  color: #d4af37;
-  font-size: 14px;
-  margin-bottom: 12px;
-}
-
-.pf-teams {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  text-align: center;
-  gap: 5px;
-  font-weight: bold;
-  font-size: 17px;
-}
-
-.pf-team {
-  flex: 1;
-}
-
-.pf-vs {
-  color: #d4af37;
-  font-size: 20px;
-}
-
-.pf-time {
-  text-align: center;
-  margin: 14px 0;
-  font-size: 18px;
-  color: #d4af37;
-  font-weight: bold;
-}
-
-.pf-details {
-  text-align: center;
-  color: #ccc;
-  font-size: 13px;
-  line-height: 1.9;
-}
-
-.pf-today-label {
-  display: inline-block;
-  background: #d4af37;
-  color: #111;
-  padding: 4px 9px;
-  border-radius: 5px;
-  font-size: 12px;
-  margin-bottom: 10px;
-}
-
-.pf-admin-btn {
-  display: block;
-  margin: 25px auto 5px;
-  background: transparent;
-  color: #d4af37;
-  border: 1px solid #d4af37;
-  padding: 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  width: 100%;
-}
-
-.pf-admin-box {
-  margin-top: 20px;
-  padding: 15px;
-  background: #1e1e1e;
-  border: 1px solid #555;
-  border-radius: 12px;
-}
-
-.pf-admin-box h3 {
-  color: #d4af37;
-}
-
-#pf-form {
-  display: grid;
-  gap: 9px;
-}
-
-#pf-form label {
-  color: #ddd;
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-#pf-form input {
-  width: 100%;
-  padding: 12px;
-  background: #111;
-  border: 1px solid #555;
-  color: white;
-  border-radius: 7px;
-}
-
-.pf-save, .pf-cancel, .pf-edit, .pf-delete, .pf-logout {
-  padding: 11px;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
-  margin-top: 7px;
-}
-
-.pf-save {
-  background: #d4af37;
-  color: #111;
-  font-weight: bold;
-}
-
-.pf-cancel {
-  background: #555;
-  color: white;
-}
-
-.pf-edit {
-  background: #315c8a;
-  color: white;
-}
-
-.pf-delete {
-  background: #8b2525;
-  color: white;
-}
-
-.pf-logout {
-  background: #333;
-  color: white;
-  width: 100%;
-}
-
-.pf-manage-item {
-  border-bottom: 1px solid #444;
-  padding: 12px 0;
-}
-
-.pf-manage-item button {
-  margin-left: 5px;
-}
-
-.pf-empty {
-  text-align: center;
-  color: #aaa;
-  padding: 20px;
-}
-
-@media(max-width:480px) {
-  .pf {
-    padding: 12px;
-  }
-
-  .pf-teams {
-    font-size: 15px;
-  }
-
-  .pf-tabs {
-    gap: 5px;
-  }
-
-  .pf-tab {
-    font-size: 12px;
-  }
-}
-</style>
-
+<!-- Firebase: اتصال مباشر بـ Firestore لمزامنة المباريات بين جميع الأجهزة -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
-  const KEY = "prestigia_matches_v2";
+ const firebaseConfig={
+  apiKey:"AIzaSyAooFTTAMctBsAmUiFFF-pGxWkh4i_g1dI",
+  authDomain:"cafe-prestejia.firebaseapp.com",
+  projectId:"cafe-prestejia",
+  storageBucket:"cafe-prestejia.firebasestorage.app",
+  messagingSenderId:"66832906198",
+  appId:"1:66832906198:web:4521ddaf10fae5965cd677"
+ };
+ const $=id=>document.getElementById(id);
+ const PIN="2580";
+ let db, matches=[], filter="all", admin=false, unsubscribe=null;
 
-  let matches = JSON.parse(localStorage.getItem(KEY) || "[]");
-  let filter = "all";
-  let admin = false;
-
-  const $ = id => document.getElementById(id);
-
-  function save(){
-    localStorage.setItem(KEY, JSON.stringify(matches));
-  }
-
-  function today(){
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth()+1).padStart(2,"0");
-    const day = String(d.getDate()).padStart(2,"0");
-    return `${y}-${m}-${day}`;
-  }
-
-  function formatDate(date){
-    if(!date) return "";
-    return new Date(date+"T12:00:00").toLocaleDateString(
-      "ar-MA",
-      {weekday:"long",year:"numeric",month:"long",day:"numeric"}
-    );
-  }
-
-  function escapeHTML(value){
-    return String(value || "").replace(/[&<>"']/g, c => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    }[c]));
-  }
-
-  function render(){
-    const list = $("pf-list");
-    list.innerHTML = "";
-
-    const filtered = matches
-      .filter(m => {
-        if(filter === "today") return m.date === today();
-        if(filter === "upcoming") return m.date >= today();
-        return true;
-      })
-      .sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
-
-    if(filtered.length === 0){
-      list.innerHTML = '<div class="pf-empty">لا توجد مباريات في هذا القسم حالياً ⚽</div>';
-      return;
-    }
-
-    filtered.forEach(m => {
-      const isToday = m.date === today();
-
-      const card = document.createElement("article");
-      card.className = "pf-card" + (isToday ? " today" : "");
-
-      card.innerHTML = `
-        ${isToday ? '<span class="pf-today-label">🔥 مباراة اليوم</span>' : ''}
-        <div class="pf-league">🏆 ${escapeHTML(m.league)}</div>
-        <div class="pf-teams">
-          <div class="pf-team">${escapeHTML(m.team1)}</div>
-          <div class="pf-vs">VS</div>
-          <div class="pf-team">${escapeHTML(m.team2)}</div>
-        </div>
-        <div class="pf-time">
-          📅 ${formatDate(m.date)}<br>
-          🕒 ${escapeHTML(m.time)} (المغرب)
-        </div>
-        <div class="pf-details">
-          ${m.channel ? "📺 "+escapeHTML(m.channel)+"<br>" : ""}
-          ${m.commentator ? "🎙️ "+escapeHTML(m.commentator) : ""}
-        </div>
-      `;
-      list.appendChild(card);
-    });
-  }
-
-  function renderManage(){
-    const box = $("pf-manage-list");
-    box.innerHTML = "";
-
-    matches.forEach(m => {
-      const item = document.createElement("div");
-      item.className = "pf-manage-item";
-
-      item.innerHTML = `
-        <strong>${escapeHTML(m.team1)} × ${escapeHTML(m.team2)}</strong>
-        <div style="color:#aaa;margin:7px 0">
-          ${formatDate(m.date)} — ${escapeHTML(m.time)}
-        </div>
-        <button class="pf-edit">✏️ تعديل</button>
-        <button class="pf-delete">🗑️ حذف</button>
-      `;
-
-      item.querySelector(".pf-edit").onclick = () => editMatch(m.id);
-
-      item.querySelector(".pf-delete").onclick = () => {
-        if(confirm("هل تريد حذف هذه المباراة؟")){
-          matches = matches.filter(x => x.id !== m.id);
-          save();
-          render();
-          renderManage();
-        }
-      };
-
-      box.appendChild(item);
-    });
-  }
-
-  function editMatch(id){
-    const m = matches.find(x => x.id === id);
-    if(!m) return;
-
-    $("pf-id").value = m.id;
-    $("pf-league").value = m.league;
-    $("pf-team1").value = m.team1;
-    $("pf-team2").value = m.team2;
-    $("pf-date").value = m.date;
-    $("pf-time").value = m.time;
-    $("pf-channel").value = m.channel || "";
-    $("pf-commentator").value = m.commentator || "";
-
-    $("pf-cancel").hidden = false;
-    $("pf-form").scrollIntoView({behavior:"smooth"});
-  }
-
-  function resetForm(){
-    $("pf-form").reset();
-    $("pf-id").value = "";
-    $("pf-cancel").hidden = true;
-  }
-
-  $("pf-form").addEventListener("submit", function(e){
-    e.preventDefault();
-
-    const id = $("pf-id").value;
-
-    const m = {
-      id: id || String(Date.now()),
-      league: $("pf-league").value.trim(),
-      team1: $("pf-team1").value.trim(),
-      team2: $("pf-team2").value.trim(),
-      date: $("pf-date").value,
-      time: $("pf-time").value,
-      channel: $("pf-channel").value.trim(),
-      commentator: $("pf-commentator").value.trim()
-    };
-
-    if(id){
-      matches = matches.map(x => x.id === id ? m : x);
-    } else {
-      matches.push(m);
-    }
-
-    save();
-    render();
-    renderManage();
-    resetForm();
-
-    alert("تم حفظ المباراة بنجاح ⚽");
+ function today(){
+  const d=new Date(), y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+ }
+ function formatDate(date){
+  if(!date)return "";
+  const d=new Date(date+"T12:00:00");
+  return d.toLocaleDateString("ar-MA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ }
+ function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ }
+ function render(){
+  const list=$("pf-list");list.innerHTML="";
+  const filtered=matches.filter(m=>{
+   if(filter==="today")return m.date===today();
+   if(filter==="upcoming")return m.date>=today();
+   return true;
+  }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if(!filtered.length){list.innerHTML='<div class="pf-empty">لا توجد مباريات في هذا القسم حالياً ⚽</div>';return;}
+  filtered.forEach(m=>{
+   const isToday=m.date===today(),card=document.createElement("article");
+   card.className="pf-card"+(isToday?" today":"");
+   card.innerHTML=`${isToday?'<span class="pf-today-label">🔥 مباراة اليوم</span>':""}
+    <div class="pf-league">🏆 ${esc(m.league)}</div>
+    <div class="pf-teams"><div class="pf-team">${esc(m.team1)}</div><div class="pf-vs">VS</div><div class="pf-team">${esc(m.team2)}</div></div>
+    <div class="pf-time">📅 ${formatDate(m.date)}<br>🕒 ${esc(m.time)} (المغرب)</div>
+    <div class="pf-details">${m.channel?"📺 "+esc(m.channel)+"<br>":""}${m.commentator?"🎙️ "+esc(m.commentator):""}</div>`;
+   list.appendChild(card);
   });
-
-  $("pf-cancel").onclick = resetForm;
-
-  $("pf-admin-open").onclick = () => {
-    if(!admin){
-      const pin = prompt("أدخل رمز إدارة المباريات:");
-
-      // رمز تجريبي، يجب تغييره
-      if(pin !== "2580"){
-        alert("الرمز غير صحيح");
-        return;
-      }
-
-      admin = true;
-      $("pf-admin").hidden = false;
-      renderManage();
-      $("pf-admin").scrollIntoView({behavior:"smooth"});
-    } else {
-      $("pf-admin").hidden = ! $("pf-admin").hidden;
-    }
-  };
-
-  $("pf-logout").onclick = () => {
-    admin = false;
-    $("pf-admin").hidden = true;
-    resetForm();
-  };
-
-  document.querySelectorAll(".pf-tab").forEach(btn => {
-    btn.onclick = () => {
-      filter = btn.dataset.filter;
-
-      document.querySelectorAll(".pf-tab").forEach(b =>
-        b.classList.remove("active")
-      );
-
-      btn.classList.add("active");
-      render();
-    };
+ }
+ function renderManage(){
+  const box=$("pf-manage-list");box.innerHTML="";
+  if(!matches.length){box.innerHTML='<p class="pf-empty">لا توجد مباريات مسجلة.</p>';return;}
+  matches.forEach(m=>{
+   const item=document.createElement("div");item.className="pf-manage-item";
+   item.innerHTML=`<strong>${esc(m.team1)} × ${esc(m.team2)}</strong><div style="color:#aaa;margin:7px 0">${formatDate(m.date)} — ${esc(m.time)}</div><button type="button" class="pf-edit">✏️ تعديل</button><button type="button" class="pf-delete">🗑️ حذف</button>`;
+   item.querySelector(".pf-edit").onclick=()=>editMatch(m.id);
+   item.querySelector(".pf-delete").onclick=async()=>{
+    if(!confirm("هل تريد حذف هذه المباراة؟"))return;
+    try{await db.collection("matches").doc(m.id).delete();}
+    catch(e){alert("تعذر حذف المباراة: "+e.message);}
+   };
+   box.appendChild(item);
   });
-
-  render();
+ }
+ function editMatch(id){
+  const m=matches.find(x=>x.id===id);if(!m)return;
+  $("pf-id").value=m.id;$("pf-league").value=m.league||"";$("pf-team1").value=m.team1||"";
+  $("pf-team2").value=m.team2||"";$("pf-date").value=m.date||"";$("pf-time").value=m.time||"";
+  $("pf-channel").value=m.channel||"";$("pf-commentator").value=m.commentator||"";
+  $("pf-cancel").hidden=false;$("pf-form").scrollIntoView({behavior:"smooth"});
+ }
+ function resetForm(){$("pf-form").reset();$("pf-id").value="";$("pf-cancel").hidden=true;}
+ $("pf-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const id=$("pf-id").value;
+  const data={league:$("pf-league").value.trim(),team1:$("pf-team1").value.trim(),team2:$("pf-team2").value.trim(),date:$("pf-date").value,time:$("pf-time").value,channel:$("pf-channel").value.trim(),commentator:$("pf-commentator").value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  try{
+   if(id)await db.collection("matches").doc(id).set(data,{merge:true});
+   else await db.collection("matches").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   resetForm();alert("تم حفظ المباراة في قاعدة البيانات بنجاح ⚽ وستظهر عند الزوار.");
+  }catch(err){alert("لم يتم الحفظ. تحقق من قواعد Firestore والاتصال بالإنترنت.\n"+err.message);}
+ });
+ $("pf-cancel").onclick=resetForm;
+ $("pf-admin-open").onclick=()=>{
+  if(!admin){const pin=prompt("أدخل رمز إدارة المباريات:");if(pin!==PIN){if(pin!==null)alert("الرمز غير صحيح");return;}admin=true;$("pf-admin").hidden=false;renderManage();$("pf-admin").scrollIntoView({behavior:"smooth"});}
+  else $("pf-admin").hidden=!$("pf-admin").hidden;
+ };
+ $("pf-logout").onclick=()=>{admin=false;$("pf-admin").hidden=true;resetForm();};
+ document.querySelectorAll(".pf-tab").forEach(btn=>btn.onclick=()=>{
+  filter=btn.dataset.filter;document.querySelectorAll(".pf-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();
+ });
+ try{
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  db=firebase.firestore();
+  unsubscribe=db.collection("matches").onSnapshot(snapshot=>{
+   // كل وثيقة مباراة مستقلة؛ وثائق الإعدادات القديمة مثل config و Initial يتم تجاهلها.
+   matches=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}))
+    .filter(m=>m.team1&&m.team2&&m.date&&m.time);
+   $("pf-status").textContent="تم تحديث جدول المباريات مباشرة";
+   render();if(admin)renderManage();
+  },err=>{
+   $("pf-status").textContent="تعذر تحميل المباريات من Firebase";
+   $("pf-list").innerHTML='<div class="pf-empty">وقع مشكل في الاتصال بقاعدة البيانات. حاول تحديث الصفحة.</div>';
+   console.error("Firestore listener:",err);
+  });
+ }catch(err){
+  $("pf-status").textContent="تعذر تشغيل Firebase";
+  $("pf-list").innerHTML='<div class="pf-empty">تعذر الاتصال بقاعدة البيانات.</div>';
+  console.error(err);
+ }
+ window.addEventListener("beforeunload",()=>{if(unsubscribe)unsubscribe();});
 })();
 </script>
- 
-
-
+</body>
 </html>
