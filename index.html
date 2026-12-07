@@ -10,7 +10,6 @@
 body{margin:0;background:#f7f3e9;color:#29251e;font-family:Arial,sans-serif;line-height:1.8}
 header{background:#211b18;color:#fff;text-align:center;padding:18px}
 header h1{color:#d4af37;margin:0 0 12px}
-.site-logo{width:100px;height:100px;object-fit:contain;display:block;margin:0 auto 10px}
 nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 button,a{font-family:inherit}
 nav button{background:#d4af37;border:0;border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:bold}
@@ -69,7 +68,6 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 </head>
 <body>
 <header>
-<img class="site-logo" src="logo[1].png" alt="شعار مقهى بريستجيا">
 <h1>☕ Café Prestigia | مقهى بريستجيا</h1>
 <nav>
 <button onclick="setLang('ar')">العربية</button>
@@ -136,17 +134,17 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 </section>
 
 <section id="prestigia-football" class="pf">
-<header class="pf-head">
+<div class="pf-head">
 <div class="pf-ball">⚽</div>
 <h2>جدول المباريات</h2>
 <p>مقهى بريستجيا · حي الزهراء شيشاوة</p>
 <span class="pf-gold">نرحب بزبنائنا الأوفياء</span>
-</header>
-<nav class="pf-tabs">
+</div>
+<div class="pf-tabs">
 <button class="pf-tab active" data-filter="all">جميع المباريات</button>
 <button class="pf-tab" data-filter="today">مباريات اليوم</button>
 <button class="pf-tab" data-filter="upcoming">القادمة</button>
-</nav>
+</div>
 <div id="pf-status" class="pf-status">جاري تحميل المباريات...</div>
 <div id="pf-list"></div>
 <button id="pf-admin-open" class="pf-admin-btn">🔐 لوحة إدارة المباريات</button>
@@ -206,6 +204,7 @@ function setLang(lang){
 <!-- Firebase: اتصال مباشر بـ Firestore لمزامنة المباريات بين جميع الأجهزة -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 (function(){
  const firebaseConfig={
