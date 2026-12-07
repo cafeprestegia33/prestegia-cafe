@@ -1,4 +1,4 @@
-<!doctype html>
+doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -20,7 +20,6 @@ section h2{color:#8b6b1f}
 .card{background:#fbf8ef;padding:16px;border-radius:12px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .gallery img{width:100%;height:190px;object-fit:cover;border-radius:10px}
-
 .whatsapp,.map-button{display:inline-block;text-decoration:none;padding:11px 17px;border-radius:9px;margin:7px 4px;font-weight:bold}
 .whatsapp{background:#168b49;color:white}
 .map-button{background:#d4af37;color:#211b18}
@@ -51,8 +50,8 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 .pf-admin-box{margin-top:20px;padding:15px;background:#1e1e1e;border:1px solid #555;border-radius:12px}
 .pf-admin-box h3{color:#d4af37}
 #pf-form{display:grid;gap:9px}
-#pf-form label{color:#ddd;font-size:14px;margin-top:5px}
-#pf-form input{width:100%;padding:12px;background:#111;border:1px solid #555;color:white;border-radius:7px}
+#pf-form label,.pf-login label{color:#ddd;font-size:14px;margin-top:5px}
+#pf-form input,.pf-login input{width:100%;padding:12px;background:#111;border:1px solid #555;color:white;border-radius:7px}
 .pf-save,.pf-cancel,.pf-edit,.pf-delete,.pf-logout{padding:11px;border:0;border-radius:7px;cursor:pointer;margin-top:7px}
 .pf-save{background:#d4af37;color:#111;font-weight:bold}
 .pf-cancel{background:#555;color:white}
@@ -63,6 +62,11 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 .pf-manage-item button{margin-left:5px}
 .pf-empty{text-align:center;color:#aaa;padding:20px}
 .pf-status{text-align:center;color:#d4af37;font-size:13px;margin:10px 0}
+.pf-login{margin-top:18px;padding:15px;background:#1e1e1e;border:1px solid #555;border-radius:12px}
+.pf-login input{margin:6px 0 12px}
+.pf-login button{width:100%;padding:12px;background:#d4af37;color:#111;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+.pf-login-note{font-size:12px;color:#bbb}
+.pf-auth-message{color:#e4c45c;font-size:13px;margin:8px 0}
 [hidden]{display:none!important}
 @media(max-width:480px){section{margin:14px 10px;padding:16px}.pf{padding:12px}.pf-teams{font-size:15px}.pf-tabs{gap:5px}.pf-tab{font-size:12px}}
 </style>
@@ -76,23 +80,19 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <button onclick="setLang('en')">English</button>
 </nav>
 </header>
-
 <div class="hero">
 <h2 id="welcome">مرحبا بكم في مقهى بريستجيا</h2>
 <p id="description">مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات</p>
 </div>
-
 <section>
 <h2>معلومات المقهى</h2>
 <p>📍 العنوان: حي الزهراء – شيشاوة</p>
 <p>🕒 ساعات العمل: يومياً من 07:00 صباحاً إلى 23:00 ليلاً</p>
 </section>
-
 <section>
 <h2 id="aboutTitle">عن مقهى بريستجيا</h2>
 <div class="card"><p id="aboutText">مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.</p></div>
 </section>
-
 <section>
 <h2 id="galleryTitle">صور المقهى</h2>
 <div class="gallery">
@@ -102,12 +102,10 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <img src="interior-3[1].jpg" alt="ديكور المقهى">
 </div>
 </section>
-
 <section>
 <h2 id="locationTitle">موقعنا</h2>
 <p id="locationText">حي الزهراء – شيشاوة – المغرب 🇲🇦</p>
 </section>
-
 <section>
 <h2 id="contactTitle">تواصل معنا</h2>
 <p id="contactText">يسعدنا استقبال رسائلكم واستفساراتكم</p>
@@ -115,7 +113,6 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <br>
 <a class="map-button" href="https://maps.app.goo.gl/WfCuPKxeUF6DAFU17" target="_blank" rel="noopener">📍 <span id="mapButtonText">موقعنا على الخريطة</span></a>
 </section>
-
 <section id="reviews">
 <h2 id="reviewsTitle">⭐ آراء زبنائنا</h2>
 <p id="reviewsDescription">رأيكم يهمنا، ساعدونا على تحسين خدماتنا</p>
@@ -133,7 +130,6 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <button class="review-button" id="sendReviewButton" onclick="sendReview()">إرسال التقييم ⭐</button>
 </div>
 </section>
-
 <section id="prestigia-football" class="pf">
 <div class="pf-head">
 <div class="pf-ball">⚽</div>
@@ -148,7 +144,19 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 </div>
 <div id="pf-status" class="pf-status">جاري تحميل المباريات...</div>
 <div id="pf-list"></div>
-<button id="pf-admin-open" class="pf-admin-btn">🔐 لوحة إدارة المباريات</button>
+<button id="pf-admin-open" class="pf-admin-btn">🔐 دخول إدارة المباريات</button>
+<div id="pf-login" class="pf-login" hidden>
+<h3 style="color:#d4af37;margin-top:0">🔐 تسجيل دخول الإدارة</h3>
+<form id="pf-login-form">
+<label for="pf-email">البريد الإلكتروني (Gmail)</label>
+<input id="pf-email" type="email" autocomplete="username" placeholder="أدخل بريد الإدارة" required>
+<label for="pf-password">كلمة المرور</label>
+<input id="pf-password" type="password" autocomplete="current-password" placeholder="كلمة مرور الحساب" required>
+<button type="submit" id="pf-login-submit">تسجيل الدخول</button>
+</form>
+<div id="pf-auth-message" class="pf-auth-message" role="status"></div>
+<p class="pf-login-note">الدخول مخصص لحساب الإدارة المعتمد فقط. لا تشارك كلمة المرور مع أي شخص.</p>
+</div>
 <div id="pf-admin" hidden>
 <div class="pf-admin-box">
 <h3>⚙️ إدارة جدول المباريات</h3>
@@ -167,16 +175,14 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <hr>
 <h3>المباريات المسجلة</h3>
 <div id="pf-manage-list"></div>
-<button id="pf-logout" class="pf-logout">🔒 إغلاق لوحة الإدارة</button>
+<button id="pf-logout" class="pf-logout" type="button">🔒 تسجيل الخروج</button>
 </div>
 </div>
 </section>
-
 <footer>
 <p>© Café Prestigia – Chichaoua</p>
 <p id="footerText">مرحبا بكم دائماً ❤️☕</p>
 </footer>
-
 <script>
 let selectedRating=5;
 function chooseRating(n){
@@ -201,8 +207,7 @@ function setLang(lang){
  for(let id in x){if(id==="dir")continue;const el=document.getElementById(id);if(el){if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=x[id];else el.innerText=x[id];}}
 }
 </script>
-
-<!-- Firebase: اتصال مباشر بـ Firestore لمزامنة المباريات بين جميع الأجهزة -->
+<!-- Firebase: تسجيل دخول الإدارة ومزامنة المباريات -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -216,22 +221,25 @@ function setLang(lang){
   messagingSenderId:"66832906198",
   appId:"1:66832906198:web:4521ddaf10fae5965cd677"
  };
+ // هذا هو UID ديال حساب الإدارة المعتمد في Firebase Authentication
+ const ADMIN_UID="JPe6wZzAkZOFa7XvvgNCqQ1AAvM2";
  const $=id=>document.getElementById(id);
- const PIN="2580";
- let db, matches=[], filter="all", admin=false, unsubscribe=null;
+ let db,auth,matches=[],filter="all",adminUser=null,unsubscribe=null;
 
  function today(){
-  const d=new Date(), y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
-  return `${y}-${m}-${day}`;
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const p={};parts.forEach(x=>p[x.type]=x.value);return `${p.year}-${p.month}-${p.day}`;
  }
  function formatDate(date){
   if(!date)return "";
   const d=new Date(date+"T12:00:00");
-  return d.toLocaleDateString("ar-MA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  return d.toLocaleDateString("ar-MA",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"Africa/Casablanca"});
  }
  function esc(v){
   return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  }
+ function isAdmin(){return !!(adminUser&&adminUser.uid===ADMIN_UID);}
+ function setAuthMessage(message){$("pf-auth-message").textContent=message||"";}
  function render(){
   const list=$("pf-list");list.innerHTML="";
   const filtered=matches.filter(m=>{
@@ -259,6 +267,7 @@ function setLang(lang){
    item.innerHTML=`<strong>${esc(m.team1)} × ${esc(m.team2)}</strong><div style="color:#aaa;margin:7px 0">${formatDate(m.date)} — ${esc(m.time)}</div><button type="button" class="pf-edit">✏️ تعديل</button><button type="button" class="pf-delete">🗑️ حذف</button>`;
    item.querySelector(".pf-edit").onclick=()=>editMatch(m.id);
    item.querySelector(".pf-delete").onclick=async()=>{
+    if(!isAdmin()){alert("خاصك تسجل الدخول بحساب الإدارة أولاً.");return;}
     if(!confirm("هل تريد حذف هذه المباراة؟"))return;
     try{await db.collection("matches").doc(m.id).delete();}
     catch(e){alert("تعذر حذف المباراة: "+e.message);}
@@ -267,6 +276,7 @@ function setLang(lang){
   });
  }
  function editMatch(id){
+  if(!isAdmin()){alert("غير مسموح.");return;}
   const m=matches.find(x=>x.id===id);if(!m)return;
   $("pf-id").value=m.id;$("pf-league").value=m.league||"";$("pf-team1").value=m.team1||"";
   $("pf-team2").value=m.team2||"";$("pf-date").value=m.date||"";$("pf-time").value=m.time||"";
@@ -274,8 +284,43 @@ function setLang(lang){
   $("pf-cancel").hidden=false;$("pf-form").scrollIntoView({behavior:"smooth"});
  }
  function resetForm(){$("pf-form").reset();$("pf-id").value="";$("pf-cancel").hidden=true;}
+ function showAdminState(){
+  const loggedIn=isAdmin();
+  $("pf-admin").hidden=!loggedIn;
+  $("pf-login").hidden=loggedIn;
+  $("pf-admin-open").textContent=loggedIn?"⚙️ لوحة إدارة المباريات":"🔐 دخول إدارة المباريات";
+  if(loggedIn)renderManage();else resetForm();
+ }
+ $("pf-login-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=$("pf-email").value.trim(),password=$("pf-password").value;
+  if(!email||!password)return;
+  $("pf-login-submit").disabled=true;
+  $("pf-login-submit").textContent="جاري تسجيل الدخول...";
+  setAuthMessage("");
+  try{
+   const credential=await auth.signInWithEmailAndPassword(email,password);
+   if(!credential.user||credential.user.uid!==ADMIN_UID){
+    await auth.signOut();
+    setAuthMessage("هذا الحساب غير مصرح له بإدارة المباريات. استعمل حساب الإدارة المعتمد.");
+   }else{
+    $("pf-password").value="";
+    setAuthMessage("تم تسجيل الدخول بنجاح.");
+   }
+  }catch(err){
+   let msg="تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.";
+   if(err.code==="auth/invalid-credential"||err.code==="auth/wrong-password"||err.code==="auth/user-not-found")msg="البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+   else if(err.code==="auth/too-many-requests")msg="محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً.";
+   else if(err.code==="auth/operation-not-allowed")msg="خاص تفعيل Email/Password من Firebase Authentication.";
+   setAuthMessage(msg+" ("+(err.code||err.message)+")");
+  }finally{
+   $("pf-login-submit").disabled=false;
+   $("pf-login-submit").textContent="تسجيل الدخول";
+  }
+ });
  $("pf-form").addEventListener("submit",async e=>{
   e.preventDefault();
+  if(!isAdmin()){alert("انتهت جلسة الدخول. سجل الدخول من جديد.");showAdminState();return;}
   const id=$("pf-id").value;
   const data={league:$("pf-league").value.trim(),team1:$("pf-team1").value.trim(),team2:$("pf-team2").value.trim(),date:$("pf-date").value,time:$("pf-time").value,channel:$("pf-channel").value.trim(),commentator:$("pf-commentator").value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
   try{
@@ -286,22 +331,37 @@ function setLang(lang){
  });
  $("pf-cancel").onclick=resetForm;
  $("pf-admin-open").onclick=()=>{
-  if(!admin){const pin=prompt("أدخل رمز إدارة المباريات:");if(pin!==PIN){if(pin!==null)alert("الرمز غير صحيح");return;}admin=true;$("pf-admin").hidden=false;renderManage();$("pf-admin").scrollIntoView({behavior:"smooth"});}
-  else $("pf-admin").hidden=!$("pf-admin").hidden;
+  if(isAdmin()){
+   $("pf-admin").hidden=!$("pf-admin").hidden;
+  }else{
+   $("pf-login").hidden=!$("pf-login").hidden;
+   if(!$("pf-login").hidden)$("pf-login").scrollIntoView({behavior:"smooth"});
+  }
  };
- $("pf-logout").onclick=()=>{admin=false;$("pf-admin").hidden=true;resetForm();};
+ $("pf-logout").onclick=async()=>{
+  try{await auth.signOut();$("pf-login").hidden=true;setAuthMessage("تم تسجيل الخروج.");}
+  catch(e){alert("تعذر تسجيل الخروج: "+e.message);}
+ };
  document.querySelectorAll(".pf-tab").forEach(btn=>btn.onclick=()=>{
   filter=btn.dataset.filter;document.querySelectorAll(".pf-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();
  });
  try{
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
   db=firebase.firestore();
-  unsubscribe=db.collection("matches").onSnapshot(snapshot=>{
-   // كل وثيقة مباراة مستقلة؛ وثائق الإعدادات القديمة مثل config و Initial يتم تجاهلها.
+  auth=firebase.auth();
+  auth.onAuthStateChanged(user=>{
+   adminUser=user&&user.uid===ADMIN_UID?user:null;
+   if(user&&user.uid!==ADMIN_UID){
+    auth.signOut().catch(console.error);
+    setAuthMessage("هذا الحساب غير مصرح له بإدارة المباريات.");
+   }
+   showAdminState();
+  });
+  db.collection("matches").onSnapshot(snapshot=>{
    matches=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}))
     .filter(m=>m.team1&&m.team2&&m.date&&m.time);
    $("pf-status").textContent="تم تحديث جدول المباريات مباشرة";
-   render();if(admin)renderManage();
+   render();if(isAdmin())renderManage();
   },err=>{
    $("pf-status").textContent="تعذر تحميل المباريات من Firebase";
    $("pf-list").innerHTML='<div class="pf-empty">وقع مشكل في الاتصال بقاعدة البيانات. حاول تحديث الصفحة.</div>';
@@ -317,4 +377,3 @@ function setLang(lang){
 </script>
 </body>
 </html>
-
