@@ -1,4 +1,4 @@
-doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -25,6 +25,12 @@ section h2{color:#8b6b1f}
 .map-button{background:#d4af37;color:#211b18}
 .review-input{display:block;width:100%;padding:12px;margin:12px 0;border:1px solid #d6cba9;border-radius:8px;font:inherit;background:white}
 .review-button{background:#D4AF37;padding:13px 22px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.review-status{font-size:14px;margin-top:10px;color:#8b6b1f}
+.public-review{background:#fbf8ef;border:1px solid #eadfbe;border-radius:10px;padding:13px;margin:10px 0}
+.public-review-stars{color:#c49a22;font-size:20px}
+.review-admin-item{border-bottom:1px solid #444;padding:12px 0}
+.review-admin-item p{margin:6px 0;color:#ddd}
+.review-admin-item small{color:#bbb}
 .star{font-size:34px;color:#D4AF37;cursor:pointer;opacity:.35}
 .star.active{opacity:1}
 footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:25px}
@@ -128,7 +134,10 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <input class="review-input" id="reviewName" type="text" placeholder="الاسم (اختياري)">
 <textarea class="review-input" id="reviewText" placeholder="اكتب رأيك في مقهى بريستجيا..." style="height:110px"></textarea>
 <button class="review-button" id="sendReviewButton" onclick="sendReview()">إرسال التقييم ⭐</button>
+<div id="review-submit-status" class="review-status" role="status"></div>
 </div>
+<h3 style="color:#8b6b1f;margin-top:22px">⭐ آراء زبنائنا المنشورة</h3>
+<div id="reviews-list"><p>جاري تحميل آراء الزبناء...</p></div>
 </section>
 <section id="prestigia-football" class="pf">
 <div class="pf-head">
@@ -175,6 +184,10 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <hr>
 <h3>المباريات المسجلة</h3>
 <div id="pf-manage-list"></div>
+<hr style="border-color:#555;margin:22px 0">
+<h3>⭐ مراجعة آراء الزبناء</h3>
+<p style="color:#bbb;font-size:13px">وافق على الآراء المناسبة باش تبان لجميع الزوار، أو احذف الآراء غير المناسبة.</p>
+<div id="review-admin-list"></div>
 <button id="pf-logout" class="pf-logout" type="button">🔒 تسجيل الخروج</button>
 </div>
 </div>
@@ -191,11 +204,9 @@ function chooseRating(n){
 }
 chooseRating(5);
 function sendReview(){
- const name=document.getElementById("reviewName").value.trim();
- const review=document.getElementById("reviewText").value.trim();
- if(!review){alert("المرجو كتابة تعليقكم أولاً");return;}
- const message="تقييم جديد لمقهى بريستجيا ☕\n"+"الاسم: "+(name||"زبون")+"\n"+"التقييم: "+selectedRating+"/5 ⭐\n"+"التعليق: "+review;
- window.open("https://wa.me/212679862203?text="+encodeURIComponent(message),"_blank");
+ if(typeof window.submitPrestigiaReview==="function")return window.submitPrestigiaReview();
+ const status=document.getElementById("review-submit-status");
+ if(status)status.textContent="جاري تهيئة الخدمة، المرجو المحاولة بعد لحظات.";
 }
 function setLang(lang){
  const t={
@@ -224,7 +235,7 @@ function setLang(lang){
  // هذا هو UID ديال حساب الإدارة المعتمد في Firebase Authentication
  const ADMIN_UID="JPe6wZzAkZOFa7XvvgNCqQ1AAvM2";
  const $=id=>document.getElementById(id);
- let db,auth,matches=[],filter="all",adminUser=null,unsubscribe=null;
+ let db,auth,matches=[],filter="all",adminUser=null,unsubscribe=null,reviewUnsubscribe=null,allReviews=[];
 
  function today(){
   const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -284,6 +295,59 @@ function setLang(lang){
   $("pf-cancel").hidden=false;$("pf-form").scrollIntoView({behavior:"smooth"});
  }
  function resetForm(){$("pf-form").reset();$("pf-id").value="";$("pf-cancel").hidden=true;}
+ function renderPublicReviews(reviews){
+  const box=$("reviews-list");if(!box)return;
+  const visible=reviews.filter(r=>r.approved===true).sort((a,b)=>{
+   const av=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
+   const bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return bv-av;
+  });
+  if(!visible.length){box.innerHTML='<p class="pf-empty" style="color:#777">لا توجد آراء منشورة بعد. كن أول من يشارك رأيه ❤️</p>';return;}
+  box.innerHTML=visible.map(r=>`<article class="public-review"><div class="public-review-stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}${"☆".repeat(5-Math.max(1,Math.min(5,Number(r.rating)||5)))}</div><strong>${esc(r.name||"زبون")}</strong><p>${esc(r.text||"")}</p></article>`).join("");
+ }
+ function renderReviewAdmin(){
+  const box=$("review-admin-list");if(!box)return;
+  if(!isAdmin()){box.innerHTML="";return;}
+  if(!allReviews.length){box.innerHTML='<p class="pf-empty">لا توجد آراء حالياً.</p>';return;}
+  box.innerHTML="";
+  allReviews.forEach(r=>{
+   const item=document.createElement("div");item.className="review-admin-item";
+   item.innerHTML=`<strong>${esc(r.name||"زبون")}</strong> <span style="color:#d4af37">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span><p>${esc(r.text||"")}</p><small>${r.approved===true?"منشور للزوار":"بانتظار الموافقة"}</small><div style="margin-top:8px">${r.approved===true?"":'<button type="button" class="pf-edit">✅ موافقة ونشر</button>'}<button type="button" class="pf-delete">🗑️ حذف</button></div>`;
+   const approve=item.querySelector(".pf-edit");if(approve)approve.onclick=async()=>{
+    try{await db.collection("reviews").doc(r.id).update({approved:true,approvedAt:firebase.firestore.FieldValue.serverTimestamp()});}
+    catch(e){alert("تعذرت الموافقة على الرأي: "+e.message);}
+   };
+   item.querySelector(".pf-delete").onclick=async()=>{
+    if(!confirm("هل تريد حذف هذا الرأي نهائياً؟"))return;
+    try{await db.collection("reviews").doc(r.id).delete();}
+    catch(e){alert("تعذر حذف الرأي: "+e.message);}
+   };
+   box.appendChild(item);
+  });
+ }
+ function watchAdminReviews(){
+  if(reviewUnsubscribe){reviewUnsubscribe();reviewUnsubscribe=null;}
+  if(!isAdmin()){allReviews=[];renderReviewAdmin();return;}
+  reviewUnsubscribe=db.collection("reviews").onSnapshot(snapshot=>{
+   allReviews=snapshot.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{
+    const av=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
+    const bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return bv-av;
+   });renderReviewAdmin();
+  },err=>{ $("review-admin-list").textContent="تعذر تحميل الآراء: "+err.message; });
+ }
+ window.submitPrestigiaReview=async function(){
+  const name=$("reviewName").value.trim();
+  const review=$("reviewText").value.trim();
+  const status=$("review-submit-status");
+  if(!review){status.textContent="المرجو كتابة رأيكم أولاً.";return;}
+  if(review.length>1000||name.length>60){status.textContent="الاسم يجب ألا يتجاوز 60 حرفاً والرأي 1000 حرف.";return;}
+  const button=$("sendReviewButton");button.disabled=true;button.textContent="جاري إرسال الرأي...";status.textContent="";
+  try{
+   await db.collection("reviews").add({name:name||"زبون",rating:Math.max(1,Math.min(5,Number(selectedRating)||5)),text:review,approved:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   $("reviewName").value="";$("reviewText").value="";chooseRating(5);
+   status.textContent="شكراً على رأيكم ❤️ تم استلامه وسيظهر للزوار بعد مراجعته.";
+  }catch(err){status.textContent="لم نتمكن من حفظ الرأي. المرجو المحاولة لاحقاً.";console.error("Review save error:",err);}
+  finally{button.disabled=false;button.textContent="إرسال التقييم ⭐";}
+ };
  function showAdminState(){
   const loggedIn=isAdmin();
   $("pf-admin").hidden=!loggedIn;
@@ -356,6 +420,13 @@ function setLang(lang){
     setAuthMessage("هذا الحساب غير مصرح له بإدارة المباريات.");
    }
    showAdminState();
+   watchAdminReviews();
+  });
+  db.collection("reviews").where("approved","==",true).onSnapshot(snapshot=>{
+   renderPublicReviews(snapshot.docs.map(d=>({id:d.id,...d.data()})));
+  },err=>{
+   $("reviews-list").innerHTML='<p style="color:#a33">تعذر تحميل آراء الزبناء حالياً.</p>';
+   console.error("Public reviews listener:",err);
   });
   db.collection("matches").onSnapshot(snapshot=>{
    matches=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}))
