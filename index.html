@@ -13,17 +13,7 @@ header h1{color:#d4af37;margin:0 0 12px}
 nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 button,a{font-family:inherit}
 nav button{background:#d4af37;border:0;border-radius:8px;padding:9px 15px;cursor:pointer;font-weight:bold}
-.hero{
-background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.55)),url("facade[1].png") center/cover no-repeat;
-color:#fff;
-text-align:center;
-padding:65px 18px;
-min-height:550px;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-}
+.hero{background:linear-gradient(#0008,#0008),linear-gradient(135deg,#49392a,#171311);color:#fff;text-align:center;padding:65px 18px}
 .hero h2{color:#e4c45c;font-size:30px}
 section{max-width:950px;margin:24px auto;padding:22px;background:#fff;border-radius:14px;box-shadow:0 3px 14px #0000000c}
 section h2{color:#8b6b1f}
@@ -38,6 +28,10 @@ section h2{color:#8b6b1f}
 .review-status{font-size:14px;margin-top:10px;color:#8b6b1f}
 .public-review{background:#fbf8ef;border:1px solid #eadfbe;border-radius:10px;padding:13px;margin:10px 0}
 .public-review-stars{color:#c49a22;font-size:20px}
+.public-review-reply{margin-top:12px;padding:10px 12px;background:#f2ead6;border-right:3px solid #c49a22;border-radius:8px;color:#493b20}
+.public-review-reply strong{display:block;color:#8b6b1f;margin-bottom:4px}
+.review-reply-area{display:block;width:100%;min-height:75px;margin:10px 0 6px;padding:10px;border:1px solid #777;border-radius:7px;background:#111;color:#fff;font:inherit;resize:vertical}
+.review-reply-status{display:block;color:#e4c45c;font-size:12px;margin-top:5px}
 .review-admin-item{border-bottom:1px solid #444;padding:12px 0}
 .review-admin-item p{margin:6px 0;color:#ddd}
 .review-admin-item small{color:#bbb}
@@ -312,7 +306,7 @@ function setLang(lang){
    const bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return bv-av;
   });
   if(!visible.length){box.innerHTML='<p class="pf-empty" style="color:#777">لا توجد آراء منشورة بعد. كن أول من يشارك رأيه ❤️</p>';return;}
-  box.innerHTML=visible.map(r=>`<article class="public-review"><div class="public-review-stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}${"☆".repeat(5-Math.max(1,Math.min(5,Number(r.rating)||5)))}</div><strong>${esc(r.name||"زبون")}</strong><p>${esc(r.text||"")}</p></article>`).join("");
+  box.innerHTML=visible.map(r=>`<article class="public-review"><div class="public-review-stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}${"☆".repeat(5-Math.max(1,Math.min(5,Number(r.rating)||5)))}</div><strong>${esc(r.name||"زبون")}</strong><p>${esc(r.text||"")}</p>${r.adminReply?`<div class="public-review-reply"><strong>💬 رد إدارة المقهى</strong><span>${esc(r.adminReply)}</span></div>`:""}</article>`).join("");
  }
  function renderReviewAdmin(){
   const box=$("review-admin-list");if(!box)return;
@@ -321,10 +315,24 @@ function setLang(lang){
   box.innerHTML="";
   allReviews.forEach(r=>{
    const item=document.createElement("div");item.className="review-admin-item";
-   item.innerHTML=`<strong>${esc(r.name||"زبون")}</strong> <span style="color:#d4af37">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span><p>${esc(r.text||"")}</p><small>${r.approved===true?"منشور للزوار":"بانتظار الموافقة"}</small><div style="margin-top:8px">${r.approved===true?"":'<button type="button" class="pf-edit">✅ موافقة ونشر</button>'}<button type="button" class="pf-delete">🗑️ حذف</button></div>`;
+   item.innerHTML=`<strong>${esc(r.name||"زبون")}</strong> <span style="color:#d4af37">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span><p>${esc(r.text||"")}</p><small>${r.approved===true?"منشور للزوار":"بانتظار الموافقة"}</small><div style="margin-top:8px">${r.approved===true?"":'<button type="button" class="pf-edit">✅ موافقة ونشر</button>'}<button type="button" class="pf-delete">🗑️ حذف</button></div>${r.approved===true?`<label style="display:block;color:#e4c45c;margin-top:12px">💬 الرد على الزبون</label><textarea class="review-reply-area" maxlength="1000" placeholder="اكتب ردك هنا...">${esc(r.adminReply||"")}</textarea><button type="button" class="pf-save review-reply-save">${r.adminReply?"💾 حفظ تعديل الرد":"💬 نشر الرد"}</button><small class="review-reply-status" aria-live="polite"></small>`:""}`;
    const approve=item.querySelector(".pf-edit");if(approve)approve.onclick=async()=>{
     try{await db.collection("reviews").doc(r.id).update({approved:true,approvedAt:firebase.firestore.FieldValue.serverTimestamp()});}
     catch(e){alert("تعذرت الموافقة على الرأي: "+e.message);}
+   };
+   const replyButton=item.querySelector(".review-reply-save");if(replyButton)replyButton.onclick=async()=>{
+    if(!isAdmin()){alert("خاصك تسجل الدخول بحساب الإدارة أولاً.");return;}
+    const reply=item.querySelector(".review-reply-area").value.trim();
+    const replyStatus=item.querySelector(".review-reply-status");
+    if(!reply){replyStatus.textContent="اكتب الرد أولاً قبل النشر.";return;}
+    replyButton.disabled=true;replyButton.textContent="جاري حفظ الرد...";replyStatus.textContent="";
+    try{
+     await db.collection("reviews").doc(r.id).update({adminReply:reply,repliedAt:firebase.firestore.FieldValue.serverTimestamp()});
+     replyStatus.textContent="تم حفظ الرد وسيظهر تحت رأي الزبون للزوار.";
+    }catch(e){
+     replyStatus.textContent="تعذر حفظ الرد: "+e.message;
+     replyButton.disabled=false;replyButton.textContent=r.adminReply?"💾 حفظ تعديل الرد":"💬 نشر الرد";
+    }
    };
    item.querySelector(".pf-delete").onclick=async()=>{
     if(!confirm("هل تريد حذف هذا الرأي نهائياً؟"))return;
