@@ -114,9 +114,9 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <p id="description">مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات</p>
 </div>
 <section>
-<h2>معلومات المقهى</h2>
-<p>📍 العنوان: حي الزهراء – شيشاوة</p>
-<p>🕒 ساعات العمل: يومياً من 07:00 صباحاً إلى 23:00 ليلاً</p>
+<h2 id="infoTitle">معلومات المقهى</h2>
+<p id="addressLine">📍 العنوان: حي الزهراء – شيشاوة</p>
+<p id="hoursLine">🕒 ساعات العمل: يومياً من 07:00 صباحاً إلى 23:00 ليلاً</p>
 </section>
 <section>
 <h2 id="aboutTitle">عن مقهى بريستجيا</h2>
@@ -161,73 +161,73 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <button class="review-button" id="sendReviewButton" onclick="sendReview()">إرسال التقييم ⭐</button>
 <div id="review-submit-status" class="review-status" role="status"></div>
 </div>
-<h3 style="color:#8b6b1f;margin-top:22px">⭐ آراء زبنائنا المنشورة</h3>
+<h3 id="publishedReviewsTitle" style="color:#8b6b1f;margin-top:22px">⭐ آراء زبنائنا المنشورة</h3>
 <div id="reviews-list"><p>جاري تحميل آراء الزبناء...</p></div>
 </section>
 <section id="prestigia-football" class="pf">
 <div class="pf-head">
 <div class="pf-secret-zone" id="pf-secret-trigger" aria-hidden="true"></div>
-<h2>جدول المباريات</h2>
-<p>مقهى بريستجيا · حي الزهراء شيشاوة</p>
-<span class="pf-gold">نرحب بزبنائنا الأوفياء</span>
+<h2 id="matchesTitle">جدول المباريات</h2>
+<p id="matchesSubtitle">مقهى بريستجيا · حي الزهراء شيشاوة</p>
+<span class="pf-gold" id="matchesWelcome">نرحب بزبنائنا الأوفياء</span>
 </div>
 <div class="pf-tabs">
-<button class="pf-tab active" data-filter="all">جميع المباريات</button>
-<button class="pf-tab" data-filter="today">مباريات اليوم</button>
-<button class="pf-tab" data-filter="upcoming">القادمة</button>
+<button class="pf-tab active" data-filter="all" id="tabAll">جميع المباريات</button>
+<button class="pf-tab" data-filter="today" id="tabToday">مباريات اليوم</button>
+<button class="pf-tab" data-filter="upcoming" id="tabUpcoming">القادمة</button>
 </div>
 <div id="pf-status" class="pf-status">جاري تحميل المباريات...</div>
 <div id="pf-list"></div>
 <button id="pf-admin-open" class="pf-admin-btn" hidden>⚙️ لوحة إدارة المباريات</button>
 <div id="pf-secret-gate" class="pf-login" hidden>
-<h3 style="color:#d4af37;margin-top:0">🔐 التحقق من المسؤول</h3>
+<h3 id="secretTitle" style="color:#d4af37;margin-top:0">🔐 التحقق من المسؤول</h3>
 <form id="pf-secret-form">
-<label for="pf-secret-code">الرمز السري</label>
+<label for="pf-secret-code" id="secretCodeLabel">الرمز السري</label>
 <input id="pf-secret-code" type="password" autocomplete="off" placeholder="أدخل الرمز السري" required>
-<button type="submit">التحقق</button>
+<button type="submit" id="secretSubmit">التحقق</button>
 </form>
 <div id="pf-secret-message" class="pf-auth-message" role="status"></div>
 </div>
 <div id="pf-login" class="pf-login" hidden>
-<h3 style="color:#d4af37;margin-top:0">🔐 تسجيل دخول الإدارة</h3>
+<h3 id="loginTitle" style="color:#d4af37;margin-top:0">🔐 تسجيل دخول الإدارة</h3>
 <form id="pf-login-form">
-<label for="pf-email">البريد الإلكتروني (Gmail)</label>
+<label for="pf-email" id="emailLabel">البريد الإلكتروني (Gmail)</label>
 <input id="pf-email" type="email" autocomplete="username" placeholder="أدخل بريد الإدارة" required>
-<label for="pf-password">كلمة المرور</label>
+<label for="pf-password" id="passwordLabel">كلمة المرور</label>
 <input id="pf-password" type="password" autocomplete="current-password" placeholder="كلمة مرور الحساب" required>
 <button type="submit" id="pf-login-submit">تسجيل الدخول</button>
 </form>
 <div id="pf-auth-message" class="pf-auth-message" role="status"></div>
-<p class="pf-login-note">الدخول مخصص لحساب الإدارة المعتمد فقط. لا تشارك كلمة المرور مع أي شخص.</p>
+<p class="pf-login-note" id="loginNote">الدخول مخصص لحساب الإدارة المعتمد فقط. لا تشارك كلمة المرور مع أي شخص.</p>
 </div>
 <div id="pf-admin" hidden>
 <div class="pf-admin-box">
-<h3>⚙️ إدارة جدول المباريات</h3>
+<h3 id="manageMatchesTitle">⚙️ إدارة جدول المباريات</h3>
 <form id="pf-form">
 <input type="hidden" id="pf-id">
-<label for="pf-league">البطولة</label>
+<label for="pf-league" id="leagueLabel">البطولة</label>
 <input id="pf-league" placeholder="دوري أبطال أوروبا" required>
-<label for="pf-team1">الفريق الأول</label>
+<label for="pf-team1" id="team1Label">الفريق الأول</label>
 <input id="pf-team1" placeholder="ريال مدريد" required>
-<label for="pf-team2">الفريق الثاني</label>
+<label for="pf-team2" id="team2Label">الفريق الثاني</label>
 <input id="pf-team2" placeholder="برشلونة" required>
-<label for="pf-date">تاريخ المباراة</label>
+<label for="pf-date" id="dateLabel">تاريخ المباراة</label>
 <input id="pf-date" type="date" required>
-<label for="pf-time">التوقيت المغربي</label>
+<label for="pf-time" id="timeLabel">التوقيت المغربي</label>
 <input id="pf-time" type="time" required>
-<label for="pf-channel">القناة الناقلة</label>
+<label for="pf-channel" id="channelLabel">القناة الناقلة</label>
 <input id="pf-channel" placeholder="beIN Sports">
-<label for="pf-commentator">المعلق</label>
+<label for="pf-commentator" id="commentatorLabel">المعلق</label>
 <input id="pf-commentator" placeholder="اسم المعلق">
-<button class="pf-save" type="submit">💾 حفظ المباراة</button>
+<button class="pf-save" type="submit" id="saveMatchButton">💾 حفظ المباراة</button>
 <button class="pf-cancel" type="button" id="pf-cancel" hidden>إلغاء التعديل</button>
 </form>
 <hr>
-<h3>المباريات المسجلة</h3>
+<h3 id="savedMatchesTitle">المباريات المسجلة</h3>
 <div id="pf-manage-list"></div>
 <hr style="border-color:#555;margin:22px 0">
-<h3>⭐ مراجعة آراء الزبناء</h3>
-<p style="color:#bbb;font-size:13px">وافق على الآراء المناسبة باش تبان لجميع الزوار، أو احذف الآراء غير المناسبة.</p>
+<h3 id="reviewAdminTitle">⭐ مراجعة آراء الزبناء</h3>
+<p id="reviewAdminHelp" style="color:#bbb;font-size:13px">وافق على الآراء المناسبة باش تبان لجميع الزوار، أو احذف الآراء غير المناسبة.</p>
 <div id="review-admin-list"></div>
 <button id="pf-logout" class="pf-logout" type="button">🔒 تسجيل الخروج</button>
 </div>
@@ -640,5 +640,88 @@ function setLang(lang){
  });
 })();
 </script>
+
+<script>
+/* Traduction complète de l'interface — les données des clients et les noms des équipes restent inchangés. */
+(function(){
+ const translations={
+  ar:{
+   welcome:"مرحبا بكم في مقهى بريستجيا",description:"مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات",
+   aboutTitle:"عن مقهى بريستجيا",aboutText:"مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.",
+   galleryTitle:"صور المقهى",locationTitle:"موقعنا",locationText:"حي الزهراء – شيشاوة – المغرب 🇲🇦",
+   contactTitle:"تواصل معنا",contactText:"يسعدنا استقبال رسائلكم واستفساراتكم",reviewsTitle:"⭐ آراء زبنائنا",
+   reviewsDescription:"رأيكم يهمنا، ساعدونا على تحسين خدماتنا",ratingLabel:"التقييم ديالكم:",footerText:"مرحبا بكم دائماً ❤️☕",
+   infoTitle:"معلومات المقهى",addressLine:"📍 العنوان: حي الزهراء – شيشاوة",hoursLine:"🕒 ساعات العمل: يومياً من 07:00 صباحاً إلى 23:00 ليلاً",
+   publishedReviewsTitle:"⭐ آراء زبنائنا المنشورة",matchesTitle:"جدول المباريات",matchesSubtitle:"مقهى بريستجيا · حي الزهراء شيشاوة",matchesWelcome:"نرحب بزبنائنا الأوفياء",
+   tabAll:"جميع المباريات",tabToday:"مباريات اليوم",tabUpcoming:"القادمة",secretTitle:"🔐 التحقق من المسؤول",secretCodeLabel:"الرمز السري",secretSubmit:"التحقق",
+   loginTitle:"🔐 تسجيل دخول الإدارة",emailLabel:"البريد الإلكتروني (Gmail)",passwordLabel:"كلمة المرور",loginNote:"الدخول مخصص لحساب الإدارة المعتمد فقط. لا تشارك كلمة المرور مع أي شخص.",
+   manageMatchesTitle:"⚙️ إدارة جدول المباريات",leagueLabel:"البطولة",team1Label:"الفريق الأول",team2Label:"الفريق الثاني",dateLabel:"تاريخ المباراة",timeLabel:"التوقيت المغربي",channelLabel:"القناة الناقلة",commentatorLabel:"المعلق",saveMatchButton:"💾 حفظ المباراة",savedMatchesTitle:"المباريات المسجلة",reviewAdminTitle:"⭐ مراجعة آراء الزبناء",reviewAdminHelp:"وافق على الآراء المناسبة باش تبان لجميع الزوار، أو احذف الآراء غير المناسبة."
+  },
+  fr:{
+   welcome:"Bienvenue au Café Prestigia",description:"Votre endroit préféré pour le café, la détente et les grands matchs",
+   aboutTitle:"À propos de nous",aboutText:"Café Prestigia vous accueille dans une ambiance agréable au quartier Al Zahra à Chichaoua. Venez profiter de nos cafés, boissons et matchs.",
+   galleryTitle:"Photos du café",locationTitle:"Notre adresse",locationText:"Quartier Al Zahra – Chichaoua – Maroc 🇲🇦",
+   contactTitle:"Contactez-nous",contactText:"Nous serons heureux de recevoir vos messages et demandes.",reviewsTitle:"⭐ Avis de nos clients",
+   reviewsDescription:"Votre avis nous aide à améliorer nos services",ratingLabel:"Votre note :",footerText:"Bienvenue à tout moment ❤️☕",
+   infoTitle:"Informations du café",addressLine:"📍 Adresse : quartier Al Zahra – Chichaoua",hoursLine:"🕒 Horaires : tous les jours de 07h00 à 23h00",
+   publishedReviewsTitle:"⭐ Avis publiés de nos clients",matchesTitle:"Programme des matchs",matchesSubtitle:"Café Prestigia · Quartier Al Zahra, Chichaoua",matchesWelcome:"Nous accueillons toujours nos fidèles clients",
+   tabAll:"Tous les matchs",tabToday:"Matchs du jour",tabUpcoming:"À venir",secretTitle:"🔐 Vérification de l’administrateur",secretCodeLabel:"Code secret",secretSubmit:"Vérifier",
+   loginTitle:"🔐 Connexion de l’administration",emailLabel:"Adresse e-mail (Gmail)",passwordLabel:"Mot de passe",loginNote:"L’accès est réservé au compte administrateur autorisé. Ne partagez votre mot de passe avec personne.",
+   manageMatchesTitle:"⚙️ Gestion du programme des matchs",leagueLabel:"Compétition",team1Label:"Première équipe",team2Label:"Deuxième équipe",dateLabel:"Date du match",timeLabel:"Heure (Maroc)",channelLabel:"Chaîne de diffusion",commentatorLabel:"Commentateur",saveMatchButton:"💾 Enregistrer le match",savedMatchesTitle:"Matchs enregistrés",reviewAdminTitle:"⭐ Modération des avis clients",reviewAdminHelp:"Approuvez les avis appropriés pour les publier aux visiteurs, ou supprimez les avis inappropriés."
+  },
+  en:{
+   welcome:"Welcome to Café Prestigia",description:"Your favorite place for coffee, relaxation and watching big matches",
+   aboutTitle:"About Us",aboutText:"Café Prestigia welcomes you to a relaxing atmosphere in Al Zahra, Chichaoua. Enjoy coffee, drinks and live football matches.",
+   galleryTitle:"Café Photos",locationTitle:"Our Location",locationText:"Al Zahra – Chichaoua – Morocco 🇲🇦",
+   contactTitle:"Contact Us",contactText:"We are happy to receive your messages and inquiries.",reviewsTitle:"⭐ Customer Reviews",
+   reviewsDescription:"Your opinion helps us improve our service",ratingLabel:"Your rating:",footerText:"You're always welcome ❤️☕",
+   infoTitle:"Café Information",addressLine:"📍 Address: Al Zahra District – Chichaoua",hoursLine:"🕒 Opening hours: Daily, 7:00 AM – 11:00 PM",
+   publishedReviewsTitle:"⭐ Published Customer Reviews",matchesTitle:"Match Schedule",matchesSubtitle:"Café Prestigia · Al Zahra District, Chichaoua",matchesWelcome:"Our valued customers are always welcome",
+   tabAll:"All Matches",tabToday:"Today's Matches",tabUpcoming:"Upcoming",secretTitle:"🔐 Administrator Verification",secretCodeLabel:"Secret Code",secretSubmit:"Verify",
+   loginTitle:"🔐 Admin Login",emailLabel:"Email Address (Gmail)",passwordLabel:"Password",loginNote:"Access is restricted to the authorized administrator account. Do not share your password.",
+   manageMatchesTitle:"⚙️ Match Schedule Management",leagueLabel:"Competition",team1Label:"First Team",team2Label:"Second Team",dateLabel:"Match Date",timeLabel:"Time (Morocco)",channelLabel:"Broadcast Channel",commentatorLabel:"Commentator",saveMatchButton:"💾 Save Match",savedMatchesTitle:"Saved Matches",reviewAdminTitle:"⭐ Customer Review Moderation",reviewAdminHelp:"Approve suitable reviews to publish them to visitors, or delete inappropriate reviews."
+  }
+ };
+ window.setLang=function(lang){
+  if(!translations[lang])lang="ar";
+  const t=translations[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  Object.keys(t).forEach(id=>{
+   const el=document.getElementById(id);
+   if(el)el.textContent=t[id];
+  });
+  const placeholders={
+   ar:{ratingLabel:"التقييم ديالكم:",reviewName:"الاسم (اختياري)",reviewText:"اكتب رأيك في مقهى بريستجيا...",pfSecret:"أدخل الرمز السري",pfEmail:"أدخل بريد الإدارة",pfPassword:"كلمة مرور الحساب",league:"دوري أبطال أوروبا",team1:"ريال مدريد",team2:"برشلونة",channel:"beIN Sports",commentator:"اسم المعلق"},
+   fr:{ratingLabel:"Votre note :",reviewName:"Nom (facultatif)",reviewText:"Écrivez votre avis sur Café Prestigia...",pfSecret:"Saisissez le code secret",pfEmail:"Saisissez l’e-mail de l’administration",pfPassword:"Mot de passe du compte",league:"Ligue des champions",team1:"Real Madrid",team2:"Barcelone",channel:"beIN Sports",commentator:"Nom du commentateur"},
+   en:{ratingLabel:"Your rating:",reviewName:"Name (optional)",reviewText:"Write your review of Café Prestigia...",pfSecret:"Enter the secret code",pfEmail:"Enter the admin email",pfPassword:"Account password",league:"UEFA Champions League",team1:"Real Madrid",team2:"Barcelona",channel:"beIN Sports",commentator:"Commentator name"}
+  }[lang];
+  const setph=(id,v)=>{const e=document.getElementById(id);if(e)e.placeholder=v;};
+  const rating=document.getElementById("ratingLabel");if(rating)rating.textContent=placeholders.ratingLabel;
+  setph("reviewName",placeholders.reviewName);setph("reviewText",placeholders.reviewText);
+  setph("pf-secret-code",placeholders.pfSecret);setph("pf-email",placeholders.pfEmail);setph("pf-password",placeholders.pfPassword);
+  setph("pf-league",placeholders.league);setph("pf-team1",placeholders.team1);setph("pf-team2",placeholders.team2);
+  setph("pf-channel",placeholders.channel);setph("pf-commentator",placeholders.commentator);
+  const adminOpen=document.getElementById("pf-admin-open");
+  if(adminOpen)adminOpen.textContent=lang==="fr"?"⚙️ Panneau d’administration":lang==="en"?"⚙️ Admin Panel":"⚙️ لوحة إدارة المباريات";
+  const logout=document.getElementById("pf-logout");
+  if(logout)logout.textContent=lang==="fr"?"🔒 Déconnexion":lang==="en"?"🔒 Log Out":"🔒 تسجيل الخروج";
+  const cancel=document.getElementById("pf-cancel");
+  if(cancel)cancel.textContent=lang==="fr"?"Annuler la modification":lang==="en"?"Cancel Edit":"إلغاء التعديل";
+  const login=document.getElementById("pf-login-submit");
+  if(login&&!login.disabled)login.textContent=lang==="fr"?"Se connecter":lang==="en"?"Log In":"تسجيل الدخول";
+  const reviewBtn=document.getElementById("sendReviewButton");
+  if(reviewBtn&&!reviewBtn.disabled)reviewBtn.textContent=lang==="fr"?"Envoyer l’avis ⭐":lang==="en"?"Send Review ⭐":"إرسال التقييم ⭐";
+  const map=document.getElementById("mapButtonText");
+  if(map)map.textContent=lang==="fr"?"Notre emplacement sur la carte":lang==="en"?"Find us on the map":"موقعنا على الخريطة";
+  try{localStorage.setItem("prestigia-language",lang);}catch(e){}
+ };
+ document.addEventListener("DOMContentLoaded",function(){
+  let saved="ar";try{saved=localStorage.getItem("prestigia-language")||"ar";}catch(e){}
+  window.setLang(saved);
+ });
+})();
+</script>
+
 </body>
 </html>
