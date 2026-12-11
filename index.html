@@ -40,7 +40,21 @@ section h2{color:#8b6b1f}
 footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:25px}
 .pf{direction:rtl;font-family:Arial,sans-serif;background:#151515;color:#fff;max-width:900px;margin:25px auto;padding:18px;border-radius:18px;border:1px solid #c9a33b}
 .pf-head{text-align:center;padding:15px 5px 25px}
-.pf-ball{font-size:45px;cursor:pointer;user-select:none}
+
+/* منطقة سرية غير مرئية مكان الكرة القديمة */
+.pf-secret-zone{
+ width:60px;
+ height:45px;
+ margin:0 auto;
+ background:transparent;
+ border:0;
+ padding:0;
+ cursor:default;
+ user-select:none;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+}
+
 .pf-head h2{font-size:29px;color:#d4af37;margin:10px 0}
 .pf-head p{color:#ddd}
 .pf-gold{color:#d4af37;font-size:14px}
@@ -78,10 +92,17 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 .pf-login-note{font-size:12px;color:#bbb}
 .pf-auth-message{color:#e4c45c;font-size:13px;margin:8px 0}
 [hidden]{display:none!important}
-@media(max-width:480px){section{margin:14px 10px;padding:16px}.pf{padding:12px}.pf-teams{font-size:15px}.pf-tabs{gap:5px}.pf-tab{font-size:12px}}
+@media(max-width:480px){
+ section{margin:14px 10px;padding:16px}
+ .pf{padding:12px}
+ .pf-teams{font-size:15px}
+ .pf-tabs{gap:5px}
+ .pf-tab{font-size:12px}
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>☕ Café Prestigia | مقهى بريستجيا</h1>
 <nav>
@@ -90,19 +111,25 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <button onclick="setLang('en')">English</button>
 </nav>
 </header>
+
 <div class="hero">
 <h2 id="welcome">مرحبا بكم في مقهى بريستجيا</h2>
 <p id="description">مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات</p>
 </div>
+
 <section>
 <h2>معلومات المقهى</h2>
 <p>📍 العنوان: حي الزهراء – شيشاوة</p>
 <p>🕒 ساعات العمل: يومياً من 07:00 صباحاً إلى 23:00 ليلاً</p>
 </section>
+
 <section>
 <h2 id="aboutTitle">عن مقهى بريستجيا</h2>
-<div class="card"><p id="aboutText">مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.</p></div>
+<div class="card">
+<p id="aboutText">مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.</p>
+</div>
 </section>
+
 <section>
 <h2 id="galleryTitle">صور المقهى</h2>
 <div class="gallery">
@@ -112,10 +139,12 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <img src="interior-3[1].jpg" alt="ديكور المقهى">
 </div>
 </section>
+
 <section>
 <h2 id="locationTitle">موقعنا</h2>
 <p id="locationText">حي الزهراء – شيشاوة – المغرب 🇲🇦</p>
 </section>
+
 <section>
 <h2 id="contactTitle">تواصل معنا</h2>
 <p id="contactText">يسعدنا استقبال رسائلكم واستفساراتكم</p>
@@ -123,6 +152,7 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <br>
 <a class="map-button" href="https://maps.app.goo.gl/WfCuPKxeUF6DAFU17" target="_blank" rel="noopener">📍 <span id="mapButtonText">موقعنا على الخريطة</span></a>
 </section>
+
 <section id="reviews">
 <h2 id="reviewsTitle">⭐ آراء زبنائنا</h2>
 <p id="reviewsDescription">رأيكم يهمنا، ساعدونا على تحسين خدماتنا</p>
@@ -143,21 +173,41 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <h3 style="color:#8b6b1f;margin-top:22px">⭐ آراء زبنائنا المنشورة</h3>
 <div id="reviews-list"><p>جاري تحميل آراء الزبناء...</p></div>
 </section>
+
 <section id="prestigia-football" class="pf">
 <div class="pf-head">
-<div class="pf-ball" id="pf-secret-trigger" title="اضغط خمس مرات لفتح دخول الإدارة" aria-label="فتح دخول الإدارة">⚽</div>
+
+<!-- مكان الضغط السري: لا تظهر فيه أي كرة أو علامة -->
+<div class="pf-secret-zone" id="pf-secret-trigger" aria-hidden="true"></div>
+
 <h2>جدول المباريات</h2>
 <p>مقهى بريستجيا · حي الزهراء شيشاوة</p>
 <span class="pf-gold">نرحب بزبنائنا الأوفياء</span>
 </div>
+
 <div class="pf-tabs">
 <button class="pf-tab active" data-filter="all">جميع المباريات</button>
 <button class="pf-tab" data-filter="today">مباريات اليوم</button>
 <button class="pf-tab" data-filter="upcoming">القادمة</button>
 </div>
+
 <div id="pf-status" class="pf-status">جاري تحميل المباريات...</div>
 <div id="pf-list"></div>
+
 <button id="pf-admin-open" class="pf-admin-btn" hidden>⚙️ لوحة إدارة المباريات</button>
+
+<!-- خانة الرمز السري، لا تظهر إلا بعد خمس ضغطات -->
+<div id="pf-secret-gate" class="pf-login" hidden>
+<h3 style="color:#d4af37;margin-top:0">🔐 التحقق من المسؤول</h3>
+<form id="pf-secret-form">
+<label for="pf-secret-code">الرمز السري</label>
+<input id="pf-secret-code" type="password" autocomplete="off" placeholder="أدخل الرمز السري" required>
+<button type="submit">التحقق</button>
+</form>
+<div id="pf-secret-message" class="pf-auth-message" role="status"></div>
+</div>
+
+<!-- تسجيل دخول Firebase -->
 <div id="pf-login" class="pf-login" hidden>
 <h3 style="color:#d4af37;margin-top:0">🔐 تسجيل دخول الإدارة</h3>
 <form id="pf-login-form">
@@ -170,64 +220,151 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <div id="pf-auth-message" class="pf-auth-message" role="status"></div>
 <p class="pf-login-note">الدخول مخصص لحساب الإدارة المعتمد فقط. لا تشارك كلمة المرور مع أي شخص.</p>
 </div>
+
 <div id="pf-admin" hidden>
 <div class="pf-admin-box">
 <h3>⚙️ إدارة جدول المباريات</h3>
 <form id="pf-form">
 <input type="hidden" id="pf-id">
-<label for="pf-league">البطولة</label><input id="pf-league" placeholder="دوري أبطال أوروبا" required>
-<label for="pf-team1">الفريق الأول</label><input id="pf-team1" placeholder="ريال مدريد" required>
-<label for="pf-team2">الفريق الثاني</label><input id="pf-team2" placeholder="برشلونة" required>
-<label for="pf-date">تاريخ المباراة</label><input id="pf-date" type="date" required>
-<label for="pf-time">التوقيت المغربي</label><input id="pf-time" type="time" required>
-<label for="pf-channel">القناة الناقلة</label><input id="pf-channel" placeholder="beIN Sports">
-<label for="pf-commentator">المعلق</label><input id="pf-commentator" placeholder="اسم المعلق">
+<label for="pf-league">البطولة</label>
+<input id="pf-league" placeholder="دوري أبطال أوروبا" required>
+<label for="pf-team1">الفريق الأول</label>
+<input id="pf-team1" placeholder="ريال مدريد" required>
+<label for="pf-team2">الفريق الثاني</label>
+<input id="pf-team2" placeholder="برشلونة" required>
+<label for="pf-date">تاريخ المباراة</label>
+<input id="pf-date" type="date" required>
+<label for="pf-time">التوقيت المغربي</label>
+<input id="pf-time" type="time" required>
+<label for="pf-channel">القناة الناقلة</label>
+<input id="pf-channel" placeholder="beIN Sports">
+<label for="pf-commentator">المعلق</label>
+<input id="pf-commentator" placeholder="اسم المعلق">
 <button class="pf-save" type="submit">💾 حفظ المباراة</button>
 <button class="pf-cancel" type="button" id="pf-cancel" hidden>إلغاء التعديل</button>
 </form>
+
 <hr>
 <h3>المباريات المسجلة</h3>
 <div id="pf-manage-list"></div>
+
 <hr style="border-color:#555;margin:22px 0">
 <h3>⭐ مراجعة آراء الزبناء</h3>
 <p style="color:#bbb;font-size:13px">وافق على الآراء المناسبة باش تبان لجميع الزوار، أو احذف الآراء غير المناسبة.</p>
 <div id="review-admin-list"></div>
+
 <button id="pf-logout" class="pf-logout" type="button">🔒 تسجيل الخروج</button>
 </div>
 </div>
 </section>
+
 <footer>
 <p>© Café Prestigia – Chichaoua</p>
 <p id="footerText">مرحبا بكم دائماً ❤️☕</p>
 </footer>
+
 <script>
 let selectedRating=5;
+
 function chooseRating(n){
  selectedRating=n;
  document.querySelectorAll(".star").forEach((star,i)=>star.classList.toggle("active",i<n));
 }
 chooseRating(5);
+
 function sendReview(){
  if(typeof window.submitPrestigiaReview==="function")return window.submitPrestigiaReview();
  const status=document.getElementById("review-submit-status");
  if(status)status.textContent="جاري تهيئة الخدمة، المرجو المحاولة بعد لحظات.";
 }
+
 function setLang(lang){
  const t={
- ar:{welcome:"مرحبا بكم في مقهى بريستجيا",description:"مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات",aboutTitle:"عن مقهى بريستجيا",aboutText:"مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.",galleryTitle:"صور المقهى",locationTitle:"موقعنا",locationText:"حي الزهراء – شيشاوة – المغرب 🇲🇦",contactTitle:"تواصل معنا",contactText:"يسعدنا استقبال رسائلكم واستفساراتكم",mapButtonText:"موقعنا على الخريطة",reviewsTitle:"⭐ آراء زبنائنا",reviewsDescription:"رأيكم يهمنا، ساعدونا على تحسين خدماتنا",ratingLabel:"التقييم ديالكم:",reviewName:"الاسم (اختياري)",reviewText:"اكتب رأيك في مقهى بريستجيا...",sendReviewButton:"إرسال التقييم ⭐",footerText:"مرحبا بكم دائماً ❤️☕",dir:"rtl"},
- fr:{welcome:"Bienvenue au Café Prestigia",description:"Votre endroit préféré pour le café, la détente et les grands matchs",aboutTitle:"À propos de nous",aboutText:"Café Prestigia vous accueille dans une ambiance agréable au quartier Al Zahra à Chichaoua. Venez profiter de nos cafés, boissons et matchs.",galleryTitle:"Photos du café",locationTitle:"Notre adresse",locationText:"Quartier Al Zahra – Chichaoua – Maroc 🇲🇦",contactTitle:"Contactez-nous",contactText:"Nous serons heureux de recevoir vos messages et demandes.",mapButtonText:"Notre emplacement sur la carte",reviewsTitle:"⭐ Avis de nos clients",reviewsDescription:"Votre avis nous aide à améliorer nos services",ratingLabel:"Votre note :",reviewName:"Nom (facultatif)",reviewText:"Écrivez votre avis sur Café Prestigia...",sendReviewButton:"Envoyer l'avis ⭐",footerText:"Bienvenue à tout moment ❤️☕",dir:"ltr"},
- en:{welcome:"Welcome to Café Prestigia",description:"Your favorite place for coffee, relaxation and watching big matches",aboutTitle:"About Us",aboutText:"Café Prestigia welcomes you to a relaxing atmosphere in Al Zahra, Chichaoua. Enjoy coffee, drinks and live football matches.",galleryTitle:"Café Photos",locationTitle:"Our Location",locationText:"Al Zahra – Chichaoua – Morocco 🇲🇦",contactTitle:"Contact Us",contactText:"We are happy to receive your messages and inquiries.",mapButtonText:"Find us on the map",reviewsTitle:"⭐ Customer Reviews",reviewsDescription:"Your opinion helps us improve our service",ratingLabel:"Your rating:",reviewName:"Name (optional)",reviewText:"Write your review of Café Prestigia...",sendReviewButton:"Send review ⭐",footerText:"You're always welcome ❤️☕",dir:"ltr"}
+ ar:{
+ welcome:"مرحبا بكم في مقهى بريستجيا",
+ description:"مكانكم المفضل للقهوة والاسترخاء ومتابعة أقوى المباريات",
+ aboutTitle:"عن مقهى بريستجيا",
+ aboutText:"مقهى بريستجيا، فضاء مريح وأجواء جميلة في حي الزهراء بمدينة شيشاوة. نرحب بزبنائنا الأوفياء للاستمتاع بالقهوة والمشروبات ومتابعة المباريات.",
+ galleryTitle:"صور المقهى",
+ locationTitle:"موقعنا",
+ locationText:"حي الزهراء – شيشاوة – المغرب 🇲🇦",
+ contactTitle:"تواصل معنا",
+ contactText:"يسعدنا استقبال رسائلكم واستفساراتكم",
+ mapButtonText:"موقعنا على الخريطة",
+ reviewsTitle:"⭐ آراء زبنائنا",
+ reviewsDescription:"رأيكم يهمنا، ساعدونا على تحسين خدماتنا",
+ ratingLabel:"التقييم ديالكم:",
+ reviewName:"الاسم (اختياري)",
+ reviewText:"اكتب رأيك في مقهى بريستجيا...",
+ sendReviewButton:"إرسال التقييم ⭐",
+ footerText:"مرحبا بكم دائماً ❤️☕",
+ dir:"rtl"
+ },
+ fr:{
+ welcome:"Bienvenue au Café Prestigia",
+ description:"Votre endroit préféré pour le café, la détente et les grands matchs",
+ aboutTitle:"À propos de nous",
+ aboutText:"Café Prestigia vous accueille dans une ambiance agréable au quartier Al Zahra à Chichaoua. Venez profiter de nos cafés, boissons et matchs.",
+ galleryTitle:"Photos du café",
+ locationTitle:"Notre adresse",
+ locationText:"Quartier Al Zahra – Chichaoua – Maroc 🇲🇦",
+ contactTitle:"Contactez-nous",
+ contactText:"Nous serons heureux de recevoir vos messages et demandes.",
+ mapButtonText:"Notre emplacement sur la carte",
+ reviewsTitle:"⭐ Avis de nos clients",
+ reviewsDescription:"Votre avis nous aide à améliorer nos services",
+ ratingLabel:"Votre note :",
+ reviewName:"Nom (facultatif)",
+ reviewText:"Écrivez votre avis sur Café Prestigia...",
+ sendReviewButton:"Envoyer l'avis ⭐",
+ footerText:"Bienvenue à tout moment ❤️☕",
+ dir:"ltr"
+ },
+ en:{
+ welcome:"Welcome to Café Prestigia",
+ description:"Your favorite place for coffee, relaxation and watching big matches",
+ aboutTitle:"About Us",
+ aboutText:"Café Prestigia welcomes you to a relaxing atmosphere in Al Zahra, Chichaoua. Enjoy coffee, drinks and live football matches.",
+ galleryTitle:"Café Photos",
+ locationTitle:"Our Location",
+ locationText:"Al Zahra – Chichaoua – Morocco 🇲🇦",
+ contactTitle:"Contact Us",
+ contactText:"We are happy to receive your messages and inquiries.",
+ mapButtonText:"Find us on the map",
+ reviewsTitle:"⭐ Customer Reviews",
+ reviewsDescription:"Your opinion helps us improve our service",
+ ratingLabel:"Your rating:",
+ reviewName:"Name (optional)",
+ reviewText:"Write your review of Café Prestigia...",
+ sendReviewButton:"Send review ⭐",
+ footerText:"You're always welcome ❤️☕",
+ dir:"ltr"
+ }
  };
- const x=t[lang];document.documentElement.lang=lang;document.documentElement.dir=x.dir;
- for(let id in x){if(id==="dir")continue;const el=document.getElementById(id);if(el){if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=x[id];else el.innerText=x[id];}}
+
+ const x=t[lang];
+ document.documentElement.lang=lang;
+ document.documentElement.dir=x.dir;
+
+ for(let id in x){
+  if(id==="dir")continue;
+  const el=document.getElementById(id);
+  if(el){
+   if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=x[id];
+   else el.innerText=x[id];
+  }
+ }
 }
 </script>
-<!-- Firebase: تسجيل دخول الإدارة ومزامنة المباريات -->
+
+<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script>
 (function(){
+
  const firebaseConfig={
   apiKey:"AIzaSyAooFTTAMctBsAmUiFFF-pGxWkh4i_g1dI",
   authDomain:"cafe-prestejia.firebaseapp.com",
@@ -236,145 +373,400 @@ function setLang(lang){
   messagingSenderId:"66832906198",
   appId:"1:66832906198:web:4521ddaf10fae5965cd677"
  };
- // هذا هو UID ديال حساب الإدارة المعتمد في Firebase Authentication
+
  const ADMIN_UID="JPe6wZzAkZOFa7XvvgNCqQ1AAvM2";
+
+ // الرمز السري للمسؤول
+ const ADMIN_GATE_CODE="1937@";
+
  const $=id=>document.getElementById(id);
- let db,auth,matches=[],filter="all",adminUser=null,unsubscribe=null,reviewUnsubscribe=null,allReviews=[];
+
+ let db,auth,matches=[],filter="all",adminUser=null;
+ let unsubscribe=null,reviewUnsubscribe=null,allReviews=[];
  let pfTapCount=0,pfTapTimer=null;
 
  function today(){
-  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
-  const p={};parts.forEach(x=>p[x.type]=x.value);return `${p.year}-${p.month}-${p.day}`;
+  const parts=new Intl.DateTimeFormat("en-CA",{
+   timeZone:"Africa/Casablanca",
+   year:"numeric",
+   month:"2-digit",
+   day:"2-digit"
+  }).formatToParts(new Date());
+
+  const p={};
+  parts.forEach(x=>p[x.type]=x.value);
+  return `${p.year}-${p.month}-${p.day}`;
  }
+
  function formatDate(date){
   if(!date)return "";
   const d=new Date(date+"T12:00:00");
-  return d.toLocaleDateString("ar-MA",{weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"Africa/Casablanca"});
+  return d.toLocaleDateString("ar-MA",{
+   weekday:"long",
+   year:"numeric",
+   month:"long",
+   day:"numeric",
+   timeZone:"Africa/Casablanca"
+  });
  }
+
  function esc(v){
-  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  return String(v??"").replace(/[&<>"']/g,c=>({
+   "&":"&amp;",
+   "<":"&lt;",
+   ">":"&gt;",
+   '"':"&quot;",
+   "'":"&#39;"
+  }[c]));
  }
- function isAdmin(){return !!(adminUser&&adminUser.uid===ADMIN_UID);}
- function setAuthMessage(message){$("pf-auth-message").textContent=message||"";}
+
+ function isAdmin(){
+  return !!(adminUser&&adminUser.uid===ADMIN_UID);
+ }
+
+ function setAuthMessage(message){
+  $("pf-auth-message").textContent=message||"";
+ }
+
+ // عرض المباريات
  function render(){
-  const list=$("pf-list");list.innerHTML="";
+  const list=$("pf-list");
+  list.innerHTML="";
+
   const filtered=matches.filter(m=>{
    if(filter==="today")return m.date===today();
    if(filter==="upcoming")return m.date>=today();
    return true;
   }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  if(!filtered.length){list.innerHTML='<div class="pf-empty">لا توجد مباريات في هذا القسم حالياً ⚽</div>';return;}
+
+  if(!filtered.length){
+   list.innerHTML='<div class="pf-empty">لا توجد مباريات في هذا القسم حالياً ⚽</div>';
+   return;
+  }
+
   filtered.forEach(m=>{
-   const isToday=m.date===today(),card=document.createElement("article");
+   const isToday=m.date===today();
+   const card=document.createElement("article");
+
    card.className="pf-card"+(isToday?" today":"");
-   card.innerHTML=`${isToday?'<span class="pf-today-label">🔥 مباراة اليوم</span>':""}
+
+   card.innerHTML=`
+    ${isToday?'<span class="pf-today-label">🔥 مباراة اليوم</span>':""}
     <div class="pf-league">🏆 ${esc(m.league)}</div>
-    <div class="pf-teams"><div class="pf-team">${esc(m.team1)}</div><div class="pf-vs">VS</div><div class="pf-team">${esc(m.team2)}</div></div>
-    <div class="pf-time">📅 ${formatDate(m.date)}<br>🕒 ${esc(m.time)} (المغرب)</div>
-    <div class="pf-details">${m.channel?"📺 "+esc(m.channel)+"<br>":""}${m.commentator?"🎙️ "+esc(m.commentator):""}</div>`;
+    <div class="pf-teams">
+     <div class="pf-team">${esc(m.team1)}</div>
+     <div class="pf-vs">VS</div>
+     <div class="pf-team">${esc(m.team2)}</div>
+    </div>
+    <div class="pf-time">
+     📅 ${formatDate(m.date)}<br>
+     🕒 ${esc(m.time)} (المغرب)
+    </div>
+    <div class="pf-details">
+     ${m.channel?"📺 "+esc(m.channel)+"<br>":""}
+     ${m.commentator?"🎙️ "+esc(m.commentator):""}
+    </div>`;
+
    list.appendChild(card);
   });
  }
+
+ // إدارة المباريات
  function renderManage(){
-  const box=$("pf-manage-list");box.innerHTML="";
-  if(!matches.length){box.innerHTML='<p class="pf-empty">لا توجد مباريات مسجلة.</p>';return;}
+  const box=$("pf-manage-list");
+  box.innerHTML="";
+
+  if(!matches.length){
+   box.innerHTML='<p class="pf-empty">لا توجد مباريات مسجلة.</p>';
+   return;
+  }
+
   matches.forEach(m=>{
-   const item=document.createElement("div");item.className="pf-manage-item";
-   item.innerHTML=`<strong>${esc(m.team1)} × ${esc(m.team2)}</strong><div style="color:#aaa;margin:7px 0">${formatDate(m.date)} — ${esc(m.time)}</div><button type="button" class="pf-edit">✏️ تعديل</button><button type="button" class="pf-delete">🗑️ حذف</button>`;
+   const item=document.createElement("div");
+   item.className="pf-manage-item";
+
+   item.innerHTML=`
+    <strong>${esc(m.team1)} × ${esc(m.team2)}</strong>
+    <div style="color:#aaa;margin:7px 0">
+     ${formatDate(m.date)} — ${esc(m.time)}
+    </div>
+    <button type="button" class="pf-edit">✏️ تعديل</button>
+    <button type="button" class="pf-delete">🗑️ حذف</button>`;
+
    item.querySelector(".pf-edit").onclick=()=>editMatch(m.id);
+
    item.querySelector(".pf-delete").onclick=async()=>{
-    if(!isAdmin()){alert("خاصك تسجل الدخول بحساب الإدارة أولاً.");return;}
+    if(!isAdmin()){
+     alert("خاصك تسجل الدخول بحساب الإدارة أولاً.");
+     return;
+    }
+
     if(!confirm("هل تريد حذف هذه المباراة؟"))return;
-    try{await db.collection("matches").doc(m.id).delete();}
-    catch(e){alert("تعذر حذف المباراة: "+e.message);}
+
+    try{
+     await db.collection("matches").doc(m.id).delete();
+    }catch(e){
+     alert("تعذر حذف المباراة: "+e.message);
+    }
    };
+
    box.appendChild(item);
   });
  }
+
  function editMatch(id){
-  if(!isAdmin()){alert("غير مسموح.");return;}
-  const m=matches.find(x=>x.id===id);if(!m)return;
-  $("pf-id").value=m.id;$("pf-league").value=m.league||"";$("pf-team1").value=m.team1||"";
-  $("pf-team2").value=m.team2||"";$("pf-date").value=m.date||"";$("pf-time").value=m.time||"";
-  $("pf-channel").value=m.channel||"";$("pf-commentator").value=m.commentator||"";
-  $("pf-cancel").hidden=false;$("pf-form").scrollIntoView({behavior:"smooth"});
+  if(!isAdmin()){
+   alert("غير مسموح.");
+   return;
+  }
+
+  const m=matches.find(x=>x.id===id);
+  if(!m)return;
+
+  $("pf-id").value=m.id;
+  $("pf-league").value=m.league||"";
+  $("pf-team1").value=m.team1||"";
+  $("pf-team2").value=m.team2||"";
+  $("pf-date").value=m.date||"";
+  $("pf-time").value=m.time||"";
+  $("pf-channel").value=m.channel||"";
+  $("pf-commentator").value=m.commentator||"";
+
+  $("pf-cancel").hidden=false;
+  $("pf-form").scrollIntoView({behavior:"smooth"});
  }
- function resetForm(){$("pf-form").reset();$("pf-id").value="";$("pf-cancel").hidden=true;}
+
+ function resetForm(){
+  $("pf-form").reset();
+  $("pf-id").value="";
+  $("pf-cancel").hidden=true;
+ }
+
+ // آراء الزبناء المنشورة
  function renderPublicReviews(reviews){
-  const box=$("reviews-list");if(!box)return;
+  const box=$("reviews-list");
+  if(!box)return;
+
   const visible=reviews.filter(r=>r.approved===true).sort((a,b)=>{
    const av=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
-   const bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return bv-av;
+   const bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;
+   return bv-av;
   });
-  if(!visible.length){box.innerHTML='<p class="pf-empty" style="color:#777">لا توجد آراء منشورة بعد. كن أول من يشارك رأيه ❤️</p>';return;}
-  box.innerHTML=visible.map(r=>`<article class="public-review"><div class="public-review-stars">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}${"☆".repeat(5-Math.max(1,Math.min(5,Number(r.rating)||5)))}</div><strong>${esc(r.name||"زبون")}</strong><p>${esc(r.text||"")}</p>${r.adminReply?`<div class="public-review-reply"><strong>💬 رد إدارة المقهى</strong><span>${esc(r.adminReply)}</span></div>`:""}</article>`).join("");
+
+  if(!visible.length){
+   box.innerHTML='<p class="pf-empty" style="color:#777">لا توجد آراء منشورة بعد. كن أول من يشارك رأيه ❤️</p>';
+   return;
+  }
+
+  box.innerHTML=visible.map(r=>`
+   <article class="public-review">
+    <div class="public-review-stars">
+     ${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}
+     ${"☆".repeat(5-Math.max(1,Math.min(5,Number(r.rating)||5)))}
+    </div>
+    <strong>${esc(r.name||"زبون")}</strong>
+    <p>${esc(r.text||"")}</p>
+    ${r.adminReply?`
+     <div class="public-review-reply">
+      <strong>💬 رد إدارة المقهى</strong>
+      <span>${esc(r.adminReply)}</span>
+     </div>`:""}
+   </article>
+  `).join("");
  }
+
+ // إدارة آراء الزبناء والردود
  function renderReviewAdmin(){
-  const box=$("review-admin-list");if(!box)return;
-  if(!isAdmin()){box.innerHTML="";return;}
-  if(!allReviews.length){box.innerHTML='<p class="pf-empty">لا توجد آراء حالياً.</p>';return;}
+  const box=$("review-admin-list");
+  if(!box)return;
+
+  if(!isAdmin()){
+   box.innerHTML="";
+   return;
+  }
+
+  if(!allReviews.length){
+   box.innerHTML='<p class="pf-empty">لا توجد آراء حالياً.</p>';
+   return;
+  }
+
   box.innerHTML="";
+
   allReviews.forEach(r=>{
-   const item=document.createElement("div");item.className="review-admin-item";
-   item.innerHTML=`<strong>${esc(r.name||"زبون")}</strong> <span style="color:#d4af37">${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}</span><p>${esc(r.text||"")}</p><small>${r.approved===true?"منشور للزوار":"بانتظار الموافقة"}</small><div style="margin-top:8px">${r.approved===true?"":'<button type="button" class="pf-edit">✅ موافقة ونشر</button>'}<button type="button" class="pf-delete">🗑️ حذف</button></div>${r.approved===true?`<label style="display:block;color:#e4c45c;margin-top:12px">💬 الرد على الزبون</label><textarea class="review-reply-area" maxlength="1000" placeholder="اكتب ردك هنا...">${esc(r.adminReply||"")}</textarea><button type="button" class="pf-save review-reply-save">💾 حفظ الرد</button><small class="review-reply-status" aria-live="polite"></small>`:""}`;
-   const approve=item.querySelector(".pf-edit");if(approve)approve.onclick=async()=>{
-    try{await db.collection("reviews").doc(r.id).update({approved:true,approvedAt:firebase.firestore.FieldValue.serverTimestamp()});}
-    catch(e){alert("تعذرت الموافقة على الرأي: "+e.message);}
+   const item=document.createElement("div");
+   item.className="review-admin-item";
+
+   item.innerHTML=`
+    <strong>${esc(r.name||"زبون")}</strong>
+    <span style="color:#d4af37">
+     ${"★".repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))}
+    </span>
+    <p>${esc(r.text||"")}</p>
+    <small>${r.approved===true?"منشور للزوار":"بانتظار الموافقة"}</small>
+    <div style="margin-top:8px">
+     ${r.approved===true?"":'<button type="button" class="pf-edit">✅ موافقة ونشر</button>'}
+     <button type="button" class="pf-delete">🗑️ حذف</button>
+    </div>
+    ${r.approved===true?`
+     <label style="display:block;color:#e4c45c;margin-top:12px">💬 الرد على الزبون</label>
+     <textarea class="review-reply-area" maxlength="1000" placeholder="اكتب ردك هنا...">${esc(r.adminReply||"")}</textarea>
+     <button type="button" class="pf-save review-reply-save">💾 حفظ الرد</button>
+     <small class="review-reply-status" aria-live="polite"></small>
+    `:""}`;
+
+   const approve=item.querySelector(".pf-edit");
+
+   if(approve)approve.onclick=async()=>{
+    try{
+     await db.collection("reviews").doc(r.id).update({
+      approved:true,
+      approvedAt:firebase.firestore.FieldValue.serverTimestamp()
+     });
+    }catch(e){
+     alert("تعذرت الموافقة على الرأي: "+e.message);
+    }
    };
-   const replyButton=item.querySelector(".review-reply-save");if(replyButton)replyButton.onclick=async()=>{
-    if(!isAdmin()){alert("خاصك تسجل الدخول بحساب الإدارة أولاً.");return;}
+
+   const replyButton=item.querySelector(".review-reply-save");
+
+   if(replyButton)replyButton.onclick=async()=>{
+    if(!isAdmin()){
+     alert("خاصك تسجل الدخول بحساب الإدارة أولاً.");
+     return;
+    }
+
     const reply=item.querySelector(".review-reply-area").value.trim();
     const replyStatus=item.querySelector(".review-reply-status");
-    if(!reply){replyStatus.textContent="اكتب الرد أولاً قبل الحفظ.";return;}
-    replyButton.disabled=true;replyButton.textContent="جاري حفظ الرد...";replyStatus.textContent="";
+
+    if(!reply){
+     replyStatus.textContent="اكتب الرد أولاً قبل الحفظ.";
+     return;
+    }
+
+    replyButton.disabled=true;
+    replyButton.textContent="جاري حفظ الرد...";
+    replyStatus.textContent="";
+
     try{
-     await db.collection("reviews").doc(r.id).update({adminReply:reply,repliedAt:firebase.firestore.FieldValue.serverTimestamp()});
+     await db.collection("reviews").doc(r.id).update({
+      adminReply:reply,
+      repliedAt:firebase.firestore.FieldValue.serverTimestamp()
+     });
+
      replyButton.disabled=false;
      replyButton.textContent="💾 حفظ الرد";
      replyStatus.textContent="تم حفظ الرد وسيظهر تحت رأي الزبون للزوار.";
+
     }catch(e){
      replyStatus.textContent="تعذر حفظ الرد: "+e.message;
      replyButton.disabled=false;
      replyButton.textContent="💾 حفظ الرد";
     }
    };
+
    item.querySelector(".pf-delete").onclick=async()=>{
+    if(!isAdmin()){
+     alert("خاصك تسجل الدخول بحساب الإدارة أولاً.");
+     return;
+    }
+
     if(!confirm("هل تريد حذف هذا الرأي نهائياً؟"))return;
-    try{await db.collection("reviews").doc(r.id).delete();}
-    catch(e){alert("تعذر حذف الرأي: "+e.message);}
+
+    try{
+     await db.collection("reviews").doc(r.id).delete();
+    }catch(e){
+     alert("تعذر حذف الرأي: "+e.message);
+    }
    };
+
    box.appendChild(item);
   });
  }
+
  function watchAdminReviews(){
-  if(reviewUnsubscribe){reviewUnsubscribe();reviewUnsubscribe=null;}
-  if(!isAdmin()){allReviews=[];renderReviewAdmin();return;}
+  if(reviewUnsubscribe){
+   reviewUnsubscribe();
+   reviewUnsubscribe=null;
+  }
+
+  if(!isAdmin()){
+   allReviews=[];
+   renderReviewAdmin();
+   return;
+  }
+
   reviewUnsubscribe=db.collection("reviews").onSnapshot(snapshot=>{
-   allReviews=snapshot.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{
+   allReviews=snapshot.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+   })).sort((a,b)=>{
     const av=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
-    const bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return bv-av;
-   });renderReviewAdmin();
-  },err=>{ $("review-admin-list").textContent="تعذر تحميل الآراء: "+err.message; });
+    const bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;
+    return bv-av;
+   });
+
+   renderReviewAdmin();
+
+  },err=>{
+   $("review-admin-list").textContent="تعذر تحميل الآراء: "+err.message;
+  });
  }
+
+ // إرسال تقييم الزبون
  window.submitPrestigiaReview=async function(){
   const name=$("reviewName").value.trim();
   const review=$("reviewText").value.trim();
   const status=$("review-submit-status");
-  if(!review){status.textContent="المرجو كتابة رأيكم أولاً.";return;}
-  if(review.length>1000||name.length>60){status.textContent="الاسم يجب ألا يتجاوز 60 حرفاً والرأي 1000 حرف.";return;}
-  const button=$("sendReviewButton");button.disabled=true;button.textContent="جاري إرسال الرأي...";status.textContent="";
+
+  if(!review){
+   status.textContent="المرجو كتابة رأيكم أولاً.";
+   return;
+  }
+
+  if(review.length>1000||name.length>60){
+   status.textContent="الاسم يجب ألا يتجاوز 60 حرفاً والرأي 1000 حرف.";
+   return;
+  }
+
+  const button=$("sendReviewButton");
+  button.disabled=true;
+  button.textContent="جاري إرسال الرأي...";
+  status.textContent="";
+
   try{
-   await db.collection("reviews").add({name:name||"زبون",rating:Math.max(1,Math.min(5,Number(selectedRating)||5)),text:review,approved:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-   $("reviewName").value="";$("reviewText").value="";chooseRating(5);
+   await db.collection("reviews").add({
+    name:name||"زبون",
+    rating:Math.max(1,Math.min(5,Number(selectedRating)||5)),
+    text:review,
+    approved:false,
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+
+   $("reviewName").value="";
+   $("reviewText").value="";
+   chooseRating(5);
+
    status.textContent="شكراً على رأيكم ❤️ تم استلامه وسيظهر للزوار بعد مراجعته.";
-  }catch(err){status.textContent="لم نتمكن من حفظ الرأي. المرجو المحاولة لاحقاً.";console.error("Review save error:",err);}
-  finally{button.disabled=false;button.textContent="إرسال التقييم ⭐";}
+
+  }catch(err){
+   status.textContent="لم نتمكن من حفظ الرأي. المرجو المحاولة لاحقاً.";
+   console.error("Review save error:",err);
+
+  }finally{
+   button.disabled=false;
+   button.textContent="إرسال التقييم ⭐";
+  }
  };
+
+ // حالة لوحة الإدارة
  function showAdminState(){
   const loggedIn=isAdmin();
+
   $("pf-admin").hidden=!loggedIn;
   $("pf-login").hidden=true;
+  $("pf-secret-gate").hidden=true;
   $("pf-admin-open").hidden=!loggedIn;
+
   if(loggedIn){
    $("pf-admin-open").textContent="⚙️ لوحة إدارة المباريات";
    renderManage();
@@ -384,110 +776,269 @@ function setLang(lang){
    resetForm();
   }
  }
+
+ // الضغط خمس مرات في المنطقة غير المرئية
  $("pf-secret-trigger").addEventListener("click",()=>{
+
   if(isAdmin()){
    $("pf-admin").hidden=false;
    $("pf-admin").scrollIntoView({behavior:"smooth"});
    return;
   }
+
   pfTapCount++;
+
   if(pfTapTimer)clearTimeout(pfTapTimer);
-  if(pfTapCount>=5){
+
+  pfTapTimer=setTimeout(()=>{
    pfTapCount=0;
-   $("pf-login").hidden=false;
-   $("pf-login").scrollIntoView({behavior:"smooth"});
-   $("pf-email").focus();
-   setAuthMessage("تسجيل الدخول مخصص للإدارة المعتمدة فقط.");
-  }else{
-   pfTapTimer=setTimeout(()=>{pfTapCount=0;},3000);
+  },3000);
+
+  if(pfTapCount>=5){
+
+   pfTapCount=0;
+   clearTimeout(pfTapTimer);
+
+   $("pf-secret-code").value="";
+   $("pf-secret-message").textContent="";
+   $("pf-secret-gate").hidden=false;
+   $("pf-secret-gate").scrollIntoView({behavior:"smooth"});
+   $("pf-secret-code").focus();
   }
  });
+
+ // التحقق من الرمز السري
+ $("pf-secret-form").addEventListener("submit",e=>{
+  e.preventDefault();
+
+  const code=$("pf-secret-code").value;
+
+  if(code===ADMIN_GATE_CODE){
+
+   $("pf-secret-gate").hidden=true;
+   $("pf-login").hidden=false;
+   $("pf-secret-code").value="";
+   setAuthMessage("تم التحقق من الرمز السري. أدخل بيانات الإدارة.");
+   $("pf-login").scrollIntoView({behavior:"smooth"});
+   $("pf-email").focus();
+
+  }else{
+
+   $("pf-secret-code").value="";
+   $("pf-secret-message").textContent="الرمز السري غير صحيح. حاول مرة أخرى.";
+  }
+ });
+
+ // تسجيل دخول Firebase
  $("pf-login-form").addEventListener("submit",async e=>{
   e.preventDefault();
-  const email=$("pf-email").value.trim(),password=$("pf-password").value;
+
+  const email=$("pf-email").value.trim();
+  const password=$("pf-password").value;
+
   if(!email||!password)return;
+
   $("pf-login-submit").disabled=true;
   $("pf-login-submit").textContent="جاري تسجيل الدخول...";
   setAuthMessage("");
+
   try{
    const credential=await auth.signInWithEmailAndPassword(email,password);
+
    if(!credential.user||credential.user.uid!==ADMIN_UID){
+
     await auth.signOut();
+
     setAuthMessage("هذا الحساب غير مصرح له بإدارة المباريات. استعمل حساب الإدارة المعتمد.");
+
    }else{
+
     $("pf-password").value="";
     setAuthMessage("تم تسجيل الدخول بنجاح.");
    }
+
   }catch(err){
+
    let msg="تعذر تسجيل الدخول. تحقق من البريد وكلمة المرور.";
-   if(err.code==="auth/invalid-credential"||err.code==="auth/wrong-password"||err.code==="auth/user-not-found")msg="البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-   else if(err.code==="auth/too-many-requests")msg="محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً.";
-   else if(err.code==="auth/operation-not-allowed")msg="خاص تفعيل Email/Password من Firebase Authentication.";
+
+   if(
+    err.code==="auth/invalid-credential"||
+    err.code==="auth/wrong-password"||
+    err.code==="auth/user-not-found"
+   ){
+    msg="البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+
+   }else if(err.code==="auth/too-many-requests"){
+    msg="محاولات كثيرة. انتظر قليلاً ثم حاول مجدداً.";
+
+   }else if(err.code==="auth/operation-not-allowed"){
+    msg="خاص تفعيل Email/Password من Firebase Authentication.";
+   }
+
    setAuthMessage(msg+" ("+(err.code||err.message)+")");
+
   }finally{
+
    $("pf-login-submit").disabled=false;
    $("pf-login-submit").textContent="تسجيل الدخول";
   }
  });
+
+ // حفظ المباراة
  $("pf-form").addEventListener("submit",async e=>{
   e.preventDefault();
-  if(!isAdmin()){alert("انتهت جلسة الدخول. سجل الدخول من جديد.");showAdminState();return;}
+
+  if(!isAdmin()){
+   alert("انتهت جلسة الدخول. سجل الدخول من جديد.");
+   showAdminState();
+   return;
+  }
+
   const id=$("pf-id").value;
-  const data={league:$("pf-league").value.trim(),team1:$("pf-team1").value.trim(),team2:$("pf-team2").value.trim(),date:$("pf-date").value,time:$("pf-time").value,channel:$("pf-channel").value.trim(),commentator:$("pf-commentator").value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+
+  const data={
+   league:$("pf-league").value.trim(),
+   team1:$("pf-team1").value.trim(),
+   team2:$("pf-team2").value.trim(),
+   date:$("pf-date").value,
+   time:$("pf-time").value,
+   channel:$("pf-channel").value.trim(),
+   commentator:$("pf-commentator").value.trim(),
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+
   try{
-   if(id)await db.collection("matches").doc(id).set(data,{merge:true});
-   else await db.collection("matches").add({...data,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-   resetForm();alert("تم حفظ المباراة في قاعدة البيانات بنجاح ⚽ وستظهر عند الزوار.");
-  }catch(err){alert("لم يتم الحفظ. تحقق من قواعد Firestore والاتصال بالإنترنت.\n"+err.message);}
+
+   if(id){
+    await db.collection("matches").doc(id).set(data,{merge:true});
+
+   }else{
+    await db.collection("matches").add({
+     ...data,
+     createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+   }
+
+   resetForm();
+   alert("تم حفظ المباراة في قاعدة البيانات بنجاح ⚽ وستظهر عند الزوار.");
+
+  }catch(err){
+   alert("لم يتم الحفظ. تحقق من قواعد Firestore والاتصال بالإنترنت.\n"+err.message);
+  }
  });
+
  $("pf-cancel").onclick=resetForm;
+
+ // فتح لوحة الإدارة
  $("pf-admin-open").onclick=()=>{
   if(!isAdmin())return;
+
   $("pf-admin").hidden=!$("pf-admin").hidden;
-  if(!$("pf-admin").hidden)$("pf-admin").scrollIntoView({behavior:"smooth"});
+
+  if(!$("pf-admin").hidden){
+   $("pf-admin").scrollIntoView({behavior:"smooth"});
+  }
  };
+
+ // تسجيل الخروج
  $("pf-logout").onclick=async()=>{
-  try{await auth.signOut();$("pf-login").hidden=true;setAuthMessage("تم تسجيل الخروج.");}
-  catch(e){alert("تعذر تسجيل الخروج: "+e.message);}
+  try{
+   await auth.signOut();
+   $("pf-login").hidden=true;
+   $("pf-secret-gate").hidden=true;
+   setAuthMessage("تم تسجيل الخروج.");
+
+  }catch(e){
+   alert("تعذر تسجيل الخروج: "+e.message);
+  }
  };
+
+ // تصفية المباريات
  document.querySelectorAll(".pf-tab").forEach(btn=>btn.onclick=()=>{
-  filter=btn.dataset.filter;document.querySelectorAll(".pf-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");render();
+  filter=btn.dataset.filter;
+
+  document.querySelectorAll(".pf-tab").forEach(b=>b.classList.remove("active"));
+
+  btn.classList.add("active");
+  render();
  });
+
+ // تشغيل Firebase
  try{
-  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+
+  if(!firebase.apps.length){
+   firebase.initializeApp(firebaseConfig);
+  }
+
   db=firebase.firestore();
   auth=firebase.auth();
+
   auth.onAuthStateChanged(user=>{
+
    adminUser=user&&user.uid===ADMIN_UID?user:null;
+
    if(user&&user.uid!==ADMIN_UID){
     auth.signOut().catch(console.error);
     setAuthMessage("هذا الحساب غير مصرح له بإدارة المباريات.");
    }
+
    showAdminState();
    watchAdminReviews();
   });
-  db.collection("reviews").where("approved","==",true).onSnapshot(snapshot=>{
-   renderPublicReviews(snapshot.docs.map(d=>({id:d.id,...d.data()})));
-  },err=>{
-   $("reviews-list").innerHTML='<p style="color:#a33">تعذر تحميل آراء الزبناء حالياً.</p>';
-   console.error("Public reviews listener:",err);
-  });
+
+  // الآراء المنشورة للزوار
+  db.collection("reviews")
+   .where("approved","==",true)
+   .onSnapshot(snapshot=>{
+
+    renderPublicReviews(snapshot.docs.map(d=>({
+     id:d.id,
+     ...d.data()
+    })));
+
+   },err=>{
+
+    $("reviews-list").innerHTML='<p style="color:#a33">تعذر تحميل آراء الزبناء حالياً.</p>';
+    console.error("Public reviews listener:",err);
+   });
+
+  // المباريات
   db.collection("matches").onSnapshot(snapshot=>{
-   matches=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}))
-    .filter(m=>m.team1&&m.team2&&m.date&&m.time);
+
+   matches=snapshot.docs.map(doc=>({
+    id:doc.id,
+    ...doc.data()
+   })).filter(m=>m.team1&&m.team2&&m.date&&m.time);
+
    $("pf-status").textContent="تم تحديث جدول المباريات مباشرة";
-   render();if(isAdmin())renderManage();
+
+   render();
+
+   if(isAdmin())renderManage();
+
   },err=>{
+
    $("pf-status").textContent="تعذر تحميل المباريات من Firebase";
+
    $("pf-list").innerHTML='<div class="pf-empty">وقع مشكل في الاتصال بقاعدة البيانات. حاول تحديث الصفحة.</div>';
+
    console.error("Firestore listener:",err);
   });
+
  }catch(err){
+
   $("pf-status").textContent="تعذر تشغيل Firebase";
+
   $("pf-list").innerHTML='<div class="pf-empty">تعذر الاتصال بقاعدة البيانات.</div>';
+
   console.error(err);
  }
- window.addEventListener("beforeunload",()=>{if(unsubscribe)unsubscribe();});
+
+ window.addEventListener("beforeunload",()=>{
+  if(unsubscribe)unsubscribe();
+  if(reviewUnsubscribe)reviewUnsubscribe();
+ });
+
 })();
 </script>
 </body>
