@@ -40,7 +40,7 @@ section h2{color:#8b6b1f}
 footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:25px}
 .pf{direction:rtl;font-family:Arial,sans-serif;background:#151515;color:#fff;max-width:900px;margin:25px auto;padding:18px;border-radius:18px;border:1px solid #c9a33b}
 .pf-head{text-align:center;padding:15px 5px 25px}
-.pf-ball{font-size:45px}
+.pf-ball{font-size:45px;cursor:pointer;user-select:none}
 .pf-head h2{font-size:29px;color:#d4af37;margin:10px 0}
 .pf-head p{color:#ddd}
 .pf-gold{color:#d4af37;font-size:14px}
@@ -145,7 +145,7 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 </section>
 <section id="prestigia-football" class="pf">
 <div class="pf-head">
-<div class="pf-ball">⚽</div>
+<div class="pf-ball" id="pf-secret-trigger" title="اضغط خمس مرات لفتح دخول الإدارة" aria-label="فتح دخول الإدارة">⚽</div>
 <h2>جدول المباريات</h2>
 <p>مقهى بريستجيا · حي الزهراء شيشاوة</p>
 <span class="pf-gold">نرحب بزبنائنا الأوفياء</span>
@@ -157,7 +157,7 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 </div>
 <div id="pf-status" class="pf-status">جاري تحميل المباريات...</div>
 <div id="pf-list"></div>
-<button id="pf-admin-open" class="pf-admin-btn">🔐 دخول إدارة المباريات</button>
+<button id="pf-admin-open" class="pf-admin-btn" hidden>⚙️ لوحة إدارة المباريات</button>
 <div id="pf-login" class="pf-login" hidden>
 <h3 style="color:#d4af37;margin-top:0">🔐 تسجيل دخول الإدارة</h3>
 <form id="pf-login-form">
@@ -240,6 +240,7 @@ function setLang(lang){
  const ADMIN_UID="JPe6wZzAkZOFa7XvvgNCqQ1AAvM2";
  const $=id=>document.getElementById(id);
  let db,auth,matches=[],filter="all",adminUser=null,unsubscribe=null,reviewUnsubscribe=null,allReviews=[];
+ let pfTapCount=0,pfTapTimer=null;
 
  function today(){
   const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Casablanca",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -372,10 +373,35 @@ function setLang(lang){
  function showAdminState(){
   const loggedIn=isAdmin();
   $("pf-admin").hidden=!loggedIn;
-  $("pf-login").hidden=loggedIn;
-  $("pf-admin-open").textContent=loggedIn?"⚙️ لوحة إدارة المباريات":"🔐 دخول إدارة المباريات";
-  if(loggedIn)renderManage();else resetForm();
+  $("pf-login").hidden=true;
+  $("pf-admin-open").hidden=!loggedIn;
+  if(loggedIn){
+   $("pf-admin-open").textContent="⚙️ لوحة إدارة المباريات";
+   renderManage();
+   renderReviewAdmin();
+  }else{
+   $("pf-admin-open").hidden=true;
+   resetForm();
+  }
  }
+ $("pf-secret-trigger").addEventListener("click",()=>{
+  if(isAdmin()){
+   $("pf-admin").hidden=false;
+   $("pf-admin").scrollIntoView({behavior:"smooth"});
+   return;
+  }
+  pfTapCount++;
+  if(pfTapTimer)clearTimeout(pfTapTimer);
+  if(pfTapCount>=5){
+   pfTapCount=0;
+   $("pf-login").hidden=false;
+   $("pf-login").scrollIntoView({behavior:"smooth"});
+   $("pf-email").focus();
+   setAuthMessage("تسجيل الدخول مخصص للإدارة المعتمدة فقط.");
+  }else{
+   pfTapTimer=setTimeout(()=>{pfTapCount=0;},3000);
+  }
+ });
  $("pf-login-form").addEventListener("submit",async e=>{
   e.preventDefault();
   const email=$("pf-email").value.trim(),password=$("pf-password").value;
@@ -416,12 +442,9 @@ function setLang(lang){
  });
  $("pf-cancel").onclick=resetForm;
  $("pf-admin-open").onclick=()=>{
-  if(isAdmin()){
-   $("pf-admin").hidden=!$("pf-admin").hidden;
-  }else{
-   $("pf-login").hidden=!$("pf-login").hidden;
-   if(!$("pf-login").hidden)$("pf-login").scrollIntoView({behavior:"smooth"});
-  }
+  if(!isAdmin())return;
+  $("pf-admin").hidden=!$("pf-admin").hidden;
+  if(!$("pf-admin").hidden)$("pf-admin").scrollIntoView({behavior:"smooth"});
  };
  $("pf-logout").onclick=async()=>{
   try{await auth.signOut();$("pf-login").hidden=true;setAuthMessage("تم تسجيل الخروج.");}
