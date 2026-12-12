@@ -33,6 +33,13 @@ section h2{color:#8b6b1f}
 .card{background:#fbf8ef;padding:16px;border-radius:12px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .gallery img{width:100%;height:190px;object-fit:cover;border-radius:10px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.menu-category{background:#fbf8ef;border:1px solid #eadfbe;border-radius:12px;padding:14px}
+.menu-category h3{margin:0 0 10px;color:#8b6b1f;border-bottom:1px solid #eadfbe;padding-bottom:7px}
+.menu-item{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #e5dcc5}
+.menu-item:last-child{border-bottom:0}
+.menu-price{white-space:nowrap;font-weight:bold;color:#8b6b1f}
+
 .whatsapp,.map-button{display:inline-block;text-decoration:none;padding:11px 17px;border-radius:9px;margin:7px 4px;font-weight:bold}
 .whatsapp{background:#168b49;color:white}
 .map-button{background:#d4af37;color:#211b18}
@@ -104,9 +111,9 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <header>
 <h1>☕ Café Prestigia | مقهى بريستجيا</h1>
 <nav>
-<button onclick="window.setLang('ar')">العربية</button>
-<button onclick="window.setLang('fr')">Français</button>
-<button onclick="window.setLang('en')">English</button>
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('fr')">Français</button>
+<button onclick="setLang('en')">English</button>
 </nav>
 </header>
 <div class="hero">
@@ -132,6 +139,11 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <img src="interior-2[1].jpg" alt="أجواء المقهى">
 <img src="interior-3[1].jpg" alt="ديكور المقهى">
 </div>
+</section>
+<section id="menuSection">
+<h2 id="menuTitle">☕ قائمة المشروبات والأثمنة</h2>
+<p id="menuSubtitle">مرحبا بكم، هذه قائمة مشروبات مقهى بريستجيا</p>
+<div id="menuGrid" class="menu-grid"></div>
 </section>
 <section>
 <h2 id="locationTitle">موقعنا</h2>
@@ -682,6 +694,35 @@ function setLang(lang){
    manageMatchesTitle:"⚙️ Match Schedule Management",leagueLabel:"Competition",team1Label:"First Team",team2Label:"Second Team",dateLabel:"Match Date",timeLabel:"Time (Morocco)",channelLabel:"Broadcast Channel",commentatorLabel:"Commentator",saveMatchButton:"💾 Save Match",savedMatchesTitle:"Saved Matches",reviewAdminTitle:"⭐ Customer Review Moderation",reviewAdminHelp:"Approve suitable reviews to publish them to visitors, or delete inappropriate reviews."
   }
  };
+ const menuData={
+  ar:{title:"☕ قائمة المشروبات والأثمنة",subtitle:"مرحبا بكم، هذه قائمة مشروبات مقهى بريستجيا",cats:[
+   ["☕ القهوة والمشروبات الساخنة",[["كافي نوار",9],["طاليان",9],["إكسبريس",9],["الونجي",9],["روايال",9],["ليجي",9],["موس بلونش",9],["كافي أمريكان",11],["نورمال",9],["نص نص",9],["سبيسيال",9],["مهرسة",9],["كافي كريم",9],["حليب شكلاط",9],["كريم تيري",9],["حليب نيسكافي",9],["حليب الويزة",9],["كابتشينو",12]]],
+   ["🍵 الشاي والأعشاب",[["اتاي سيك",9],["اتاي الويزة",9],["اتاي بلعشوب",9],["اتاي بنعناع",9],["اتاي بشيبة",9]]],
+   ["🥤 المشروبات الغازية",[["هاواي",11],["سبريت",11],["كوكا كولا",11],["شويبس سيترون",11],["شويبس طونيك",11],["بومس",11],["ولماس",11],["ولماس تروبيكال",11],["ولماس موخيطو",11],["ولماس الليمون",11],["ولماس فريز",11]]],
+   ["🍹 العصائر",[["عصير بنان",12],["عصير افوكا",20],["عصير الليمون",15],["عصير بناشي",20],["عصير تفاح",12],["عصير موخيطو",20]]],
+   ["💧 المياه",[["ماء 33 سنتيلتر",3],["ماء نصف لتر",6],["ماء لتر",9]]]
+  ]},
+  fr:{title:"☕ Carte des boissons et tarifs",subtitle:"Bienvenue au Café Prestigia — notre carte des boissons",cats:[
+   ["☕ Cafés et boissons chaudes",[["Café noir",9],["Italien",9],["Expresso",9],["Allongé",9],["Royal",9],["Liégeois",9],["Mousse blanche",9],["Café américain",11],["Café normal",9],["Moitié-moitié",9],["Spécial",9],["Mahrassa",9],["Café crème",9],["Lait chocolaté",9],["Crème Tiri",9],["Lait Nescafé",9],["Lait verveine",9],["Cappuccino",12]]],
+   ["🍵 Thés et infusions",[["Thé nature",9],["Thé verveine",9],["Thé aux herbes",9],["Thé à la menthe",9],["Thé à la chiba",9]]],
+   ["🥤 Boissons gazeuses",[["Hawaï",11],["Sprite",11],["Coca-Cola",11],["Schweppes citron",11],["Schweppes tonic",11],["Pom's",11],["Oulmès",11],["Oulmès tropical",11],["Oulmès mojito",11],["Oulmès citron",11],["Oulmès fraise",11]]],
+   ["🍹 Jus",[["Jus de banane",12],["Jus d'avocat",20],["Jus de citron",15],["Jus panaché",20],["Jus de pomme",12],["Jus mojito",20]]],
+   ["💧 Eaux",[["Eau 33 cl",3],["Eau ½ litre",6],["Eau 1 litre",9]]]
+  ]},
+  en:{title:"☕ Drinks Menu & Prices",subtitle:"Welcome to Café Prestigia — our drinks menu",cats:[
+   ["☕ Coffee & hot drinks",[["Black coffee",9],["Italian coffee",9],["Espresso",9],["Long coffee",9],["Royal coffee",9],["Liegeois",9],["White mousse",9],["Americano",11],["Regular coffee",9],["Half-and-half",9],["Special coffee",9],["Mahrassa",9],["Coffee with cream",9],["Chocolate milk",9],["Tiri cream",9],["Nescafé milk",9],["Verbena milk",9],["Cappuccino",12]]],
+   ["🍵 Tea & herbs",[["Plain tea",9],["Verbena tea",9],["Herbal tea",9],["Mint tea",9],["Chiba tea",9]]],
+   ["🥤 Soft drinks",[["Hawaii",11],["Sprite",11],["Coca-Cola",11],["Schweppes Lemon",11],["Schweppes Tonic",11],["Pom's",11],["Oulmes",11],["Oulmes Tropical",11],["Oulmes Mojito",11],["Oulmes Lemon",11],["Oulmes Strawberry",11]]],
+   ["🍹 Juices",[["Banana juice",12],["Avocado juice",20],["Lemon juice",15],["Mixed juice",20],["Apple juice",12],["Mojito juice",20]]],
+   ["💧 Water",[["Water 33 cl",3],["Water ½ litre",6],["Water 1 litre",9]]]
+  ]}
+ };
+ function renderMenu(lang){
+  const data=menuData[lang]||menuData.ar;
+  const title=document.getElementById("menuTitle"),subtitle=document.getElementById("menuSubtitle"),grid=document.getElementById("menuGrid");
+  if(title)title.textContent=data.title;if(subtitle)subtitle.textContent=data.subtitle;if(!grid)return;
+  grid.innerHTML=data.cats.map(cat=>'<div class="menu-category"><h3>'+cat[0]+'</h3>'+cat[1].map(item=>'<div class="menu-item"><span>'+item[0]+'</span><span class="menu-price">'+item[1]+' '+(lang==="fr"?"DH":lang==="en"?"MAD":"درهم")+'</span></div>').join('')+'</div>').join('');
+ }
  window.setLang=function(lang){
   if(!translations[lang])lang="ar";
   const t=translations[lang];
@@ -714,6 +755,7 @@ function setLang(lang){
   if(reviewBtn&&!reviewBtn.disabled)reviewBtn.textContent=lang==="fr"?"Envoyer l’avis ⭐":lang==="en"?"Send Review ⭐":"إرسال التقييم ⭐";
   const map=document.getElementById("mapButtonText");
   if(map)map.textContent=lang==="fr"?"Notre emplacement sur la carte":lang==="en"?"Find us on the map":"موقعنا على الخريطة";
+  renderMenu(lang);
   try{localStorage.setItem("prestigia-language",lang);}catch(e){}
  };
  document.addEventListener("DOMContentLoaded",function(){
