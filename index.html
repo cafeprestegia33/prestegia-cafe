@@ -156,26 +156,6 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 <br>
 <a class="map-button" href="https://maps.app.goo.gl/WfCuPKxeUF6DAFU17" target="_blank" rel="noopener">📍 <span id="mapButtonText">موقعنا على الخريطة</span></a>
 </section>
-<section id="reviews">
-<h2 id="reviewsTitle">⭐ آراء زبنائنا</h2>
-<p id="reviewsDescription">رأيكم يهمنا، ساعدونا على تحسين خدماتنا</p>
-<div class="card">
-<p id="ratingLabel">التقييم ديالكم:</p>
-<div id="stars">
-<span class="star" onclick="chooseRating(1)">★</span>
-<span class="star" onclick="chooseRating(2)">★</span>
-<span class="star" onclick="chooseRating(3)">★</span>
-<span class="star" onclick="chooseRating(4)">★</span>
-<span class="star" onclick="chooseRating(5)">★</span>
-</div>
-<input class="review-input" id="reviewName" type="text" placeholder="الاسم (اختياري)">
-<textarea class="review-input" id="reviewText" placeholder="اكتب رأيك في مقهى بريستجيا..." style="height:110px"></textarea>
-<button class="review-button" id="sendReviewButton" onclick="sendReview()">إرسال التقييم ⭐</button>
-<div id="review-submit-status" class="review-status" role="status"></div>
-</div>
-<h3 id="publishedReviewsTitle" style="color:#8b6b1f;margin-top:22px">⭐ آراء زبنائنا المنشورة</h3>
-<div id="reviews-list"><p>جاري تحميل آراء الزبناء...</p></div>
-</section>
 <section id="prestigia-football" class="pf">
 <div class="pf-head">
 <div class="pf-secret-zone" id="pf-secret-trigger" aria-hidden="true"></div>
@@ -245,6 +225,27 @@ footer{background:#211b18;color:#fff;text-align:center;padding:18px;margin-top:2
 </div>
 </div>
 </section>
+<section id="reviews">
+<h2 id="reviewsTitle">⭐ آراء زبنائنا</h2>
+<p id="reviewsDescription">رأيكم يهمنا، ساعدونا على تحسين خدماتنا</p>
+<div class="card">
+<p id="ratingLabel">التقييم ديالكم:</p>
+<div id="stars">
+<span class="star" onclick="chooseRating(1)">★</span>
+<span class="star" onclick="chooseRating(2)">★</span>
+<span class="star" onclick="chooseRating(3)">★</span>
+<span class="star" onclick="chooseRating(4)">★</span>
+<span class="star" onclick="chooseRating(5)">★</span>
+</div>
+<input class="review-input" id="reviewName" type="text" placeholder="الاسم (اختياري)">
+<textarea class="review-input" id="reviewText" placeholder="اكتب رأيك في مقهى بريستجيا..." style="height:110px"></textarea>
+<button class="review-button" id="sendReviewButton" onclick="sendReview()">إرسال التقييم ⭐</button>
+<div id="review-submit-status" class="review-status" role="status"></div>
+</div>
+<h3 id="publishedReviewsTitle" style="color:#8b6b1f;margin-top:22px">⭐ آراء زبنائنا المنشورة</h3>
+<div id="reviews-list"><p>جاري تحميل آراء الزبناء...</p></div>
+</section>
+
 <footer>
 <p>© Café Prestigia – Chichaoua</p>
 <p id="footerText">مرحبا بكم دائماً ❤️☕</p>
@@ -732,6 +733,13 @@ function setLang(lang){
    const el=document.getElementById(id);
    if(el)el.textContent=t[id];
   });
+  // Re-apply the key section headings and match filters explicitly.
+  const fixedLabels={
+   ar:{matchesTitle:"جدول المباريات",publishedReviewsTitle:"⭐ آراء زبنائنا المنشورة",tabAll:"جميع المباريات",tabToday:"مباريات اليوم",tabUpcoming:"القادمة"},
+   fr:{matchesTitle:"Programme des matchs",publishedReviewsTitle:"⭐ Avis publiés de nos clients",tabAll:"Tous les matchs",tabToday:"Matchs du jour",tabUpcoming:"À venir"},
+   en:{matchesTitle:"Match Schedule",publishedReviewsTitle:"⭐ Published Customer Reviews",tabAll:"All Matches",tabToday:"Today's Matches",tabUpcoming:"Upcoming"}
+  }[lang];
+  Object.keys(fixedLabels).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=fixedLabels[id];});
   const placeholders={
    ar:{ratingLabel:"التقييم ديالكم:",reviewName:"الاسم (اختياري)",reviewText:"اكتب رأيك في مقهى بريستجيا...",pfSecret:"أدخل الرمز السري",pfEmail:"أدخل بريد الإدارة",pfPassword:"كلمة مرور الحساب",league:"دوري أبطال أوروبا",team1:"ريال مدريد",team2:"برشلونة",channel:"beIN Sports",commentator:"اسم المعلق"},
    fr:{ratingLabel:"Votre note :",reviewName:"Nom (facultatif)",reviewText:"Écrivez votre avis sur Café Prestigia...",pfSecret:"Saisissez le code secret",pfEmail:"Saisissez l’e-mail de l’administration",pfPassword:"Mot de passe du compte",league:"Ligue des champions",team1:"Real Madrid",team2:"Barcelone",channel:"beIN Sports",commentator:"Nom du commentateur"},
